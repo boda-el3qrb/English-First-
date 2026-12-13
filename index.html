@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة العقرب السندال | اللغة الإنجليزية - الفرقة الأولى</title>
+  
+  <!-- تحميل خطوط جوجل: Cairo و Tajawal للعربية و Poppins للمصطلحات الإنجليزية -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Poppins:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  
+  <!-- مكتبة Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- مكتبة أيقونات Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            royal: {
+              black: '#070709',
+              dark: '#0D0D11',
+              card: '#13131A',
+              elevated: '#1B1B24',
+            },
+            gold: {
+              light: '#F9E596',
+              DEFAULT: '#D4AF37',
+              bright: '#F5D76E',
+              dark: '#996515',
+              muted: 'rgba(212, 175, 55, 0.15)',
+            }
+          },
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+            tajawal: ['Tajawal', 'sans-serif'],
+            poppins: ['Poppins', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* تنسيقات مخصصة للفخامة الملكية والذهب المعدني */
+    body {
+      background-color: #070709;
+      color: #F3F4F6;
+      font-family: 'Cairo', sans-serif;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(212, 175, 55, 0.07) 0%, transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(153, 101, 21, 0.08) 0%, transparent 45%);
+    }
+
+    .en-text {
+      font-family: 'Poppins', sans-serif;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #F9E596 0%, #D4AF37 45%, #B8860B 75%, #F5D76E 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gold-border-glow {
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      box-shadow: 0 4px 25px -5px rgba(0, 0, 0, 0.7), inset 0 1px 0 0 rgba(249, 229, 150, 0.12);
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .gold-border-glow:hover {
+      border-color: rgba(212, 175, 55, 0.75);
+      box-shadow: 0 10px 35px -5px rgba(212, 175, 55, 0.22), inset 0 1px 0 0 rgba(249, 229, 150, 0.25);
+      transform: translateY(-3px);
+    }
+
+    .gold-btn {
+      background: linear-gradient(135deg, #D4AF37 0%, #AA7C11 100%);
+      color: #070709;
+      font-weight: 800;
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .gold-btn:hover {
+      background: linear-gradient(135deg, #F5D76E 0%, #D4AF37 100%);
+      box-shadow: 0 6px 22px rgba(212, 175, 55, 0.5);
+      transform: translateY(-1px);
+    }
+
+    .tab-active {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.22) 0%, rgba(153, 101, 21, 0.15) 100%);
+      border-color: #D4AF37 !important;
+      box-shadow: 0 0 25px rgba(212, 175, 55, 0.2);
+    }
+
+    /* شريط تمرير ذهبي أنيق */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070709;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #4A3B12;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D4AF37;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.4s ease forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-gold selection:text-royal-black">
+
+  <!-- ==================== الهيدر الملكي العلوي ==================== -->
+  <header class="relative border-b border-gold/25 bg-royal-dark/90 backdrop-blur-md sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <!-- شعار واسم المنصة -->
+      <div class="flex items-center gap-3.5 cursor-pointer" onclick="switchMainTab('summaries')">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-gold-bright via-gold to-gold-dark p-[2px] shadow-lg shadow-gold/25">
+          <div class="w-full h-full bg-royal-black rounded-2xl flex items-center justify-center relative overflow-hidden">
+            <img src="FB_IMG_16506616645260599.jpg" alt="شعار منصة العقرب السندال"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              class="w-full h-full object-cover" />
+            <div class="hidden w-full h-full items-center justify-center text-gold">
+              <i class="fa-solid fa-crown text-2xl"></i>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h1 class="text-xl sm:text-2xl md:text-3xl font-black tracking-wide gold-gradient-text">
+            منصة العقرب السندال
+          </h1>
+          <p class="text-xs sm:text-sm text-gold-light/80 font-medium">
+            التميز الأكاديمي في اللغة الإنجليزية
+          </p>
+        </div>
+      </div>
+
+      <!-- شارة التعريف بالمادة والفرقة -->
+      <div class="flex items-center gap-2.5 bg-royal-card/90 border border-gold/35 px-4 py-2 rounded-2xl shadow-inner">
+        <span class="w-2.5 h-2.5 rounded-full bg-gold animate-pulse"></span>
+        <div class="text-right">
+          <span class="text-xs sm:text-sm font-bold text-gold-bright block">
+            مادة اللغة الإنجليزية <span class="en-text font-semibold">(English 1)</span>
+          </span>
+          <span class="text-[11px] sm:text-xs text-gray-300">
+            الفرقة الأولى • مراجعة نهائية شاملة
+          </span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== البانر التعريفي وأقسام التنقل الرئيسية ==================== -->
+  <section class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-8 pb-4">
+    <!-- بطاقة الترحيب والتعريف بالمنصة -->
+    <div class="rounded-3xl bg-gradient-to-l from-royal-card via-royal-elevated to-royal-card border border-gold/30 p-6 sm:p-8 mb-8 relative overflow-hidden shadow-2xl">
+      <div class="absolute -left-16 -top-16 w-56 h-56 rounded-full bg-gold/10 blur-3xl pointer-events-none"></div>
+      <div class="absolute -right-16 -bottom-16 w-56 h-56 rounded-full bg-gold-dark/15 blur-3xl pointer-events-none"></div>
+      
+      <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-5 max-w-3xl">
+          <!-- إطار صورة المنصة الملكي -->
+          <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-gradient-to-br from-gold-bright via-gold to-gold-dark p-[2.5px] shadow-xl shadow-gold/20 shrink-0">
+            <div class="w-full h-full bg-royal-black rounded-3xl overflow-hidden flex items-center justify-center">
+              <img src="FB_IMG_16506616645260599.jpg" alt="صورة منصة العقرب السندال"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                class="w-full h-full object-cover" />
+              <div class="hidden w-full h-full items-center justify-center text-gold">
+                <i class="fa-solid fa-crown text-3xl"></i>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gold/15 border border-gold/40 text-gold-bright text-xs font-bold mb-2.5">
+              <i class="fa-solid fa-crown"></i>
+              <span>منصة العقرب السندال • الفرقة الأولى</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white leading-snug mb-2">
+              دليلك الذهبي لإتقان <span class="gold-gradient-text">اللغة الإنجليزية (English 1)</span>
+            </h2>
+            <p class="text-gray-300 text-sm sm:text-base leading-relaxed font-tajawal">
+              تصفح ملخصات الفصول الثمانية بأسلوب مبسط وثنائي اللغة، اختبر مستواك في بنك الأسئلة التفاعلي (100 سؤال بالحل الفوري والتعليل)، وراجع أهم الرسومات التوضيحية وقواعد الجرامر المتوقعة في الامتحان.
+            </p>
+          </div>
+        </div>
+
+        <!-- إحصائيات سريعة -->
+        <div class="grid grid-cols-3 gap-3 sm:gap-4 shrink-0">
+          <div class="bg-royal-black/80 border border-gold/25 rounded-2xl p-3.5 text-center">
+            <div class="text-xl sm:text-2xl font-black gold-gradient-text">8</div>
+            <div class="text-xs text-gray-400 mt-0.5">وحدات كاملة</div>
+          </div>
+          <div class="bg-royal-black/80 border border-gold/25 rounded-2xl p-3.5 text-center">
+            <div class="text-xl sm:text-2xl font-black gold-gradient-text">100</div>
+            <div class="text-xs text-gray-400 mt-0.5">سؤال بالتعليل</div>
+          </div>
+          <div class="bg-royal-black/80 border border-gold/25 rounded-2xl p-3.5 text-center">
+            <div class="text-xl sm:text-2xl font-black gold-gradient-text">100%</div>
+            <div class="text-xs text-gray-400 mt-0.5">تغطية المنهج</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- بطاقات الأقسام الثلاثة الرئيسية -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 mb-8" role="tablist">
+      <!-- قسم 1: الملخصات -->
+      <button id="tab-btn-summaries" onclick="switchMainTab('summaries')" 
+        class="tab-active gold-border-glow rounded-2xl p-5 text-right bg-royal-card flex items-center justify-between group cursor-pointer">
+        <div class="flex items-center gap-4">
+          <div class="w-13 h-13 p-3.5 rounded-2xl bg-gold/15 border border-gold/40 text-gold group-hover:bg-gold group-hover:text-royal-black transition-colors">
+            <i class="fa-solid fa-book-open text-xl"></i>
+          </div>
+          <div>
+            <h3 class="text-lg sm:text-xl font-extrabold text-white group-hover:text-gold-bright transition-colors">قسم الملخصات</h3>
+            <p class="text-xs sm:text-sm text-gray-400 mt-0.5">شرح شامل لجميع الوحدات (Units 1 - 8)</p>
+          </div>
+        </div>
+        <i class="fa-solid fa-chevron-left text-gold/70 group-hover:translate-x-[-4px] transition-transform"></i>
+      </button>
+
+      <!-- قسم 2: بنك الأسئلة -->
+      <button id="tab-btn-qbank" onclick="switchMainTab('qbank')" 
+        class="gold-border-glow rounded-2xl p-5 text-right bg-royal-card flex items-center justify-between group cursor-pointer">
+        <div class="flex items-center gap-4">
+          <div class="w-13 h-13 p-3.5 rounded-2xl bg-gold/15 border border-gold/40 text-gold group-hover:bg-gold group-hover:text-royal-black transition-colors">
+            <i class="fa-solid fa-list-check text-xl"></i>
+          </div>
+          <div>
+            <h3 class="text-lg sm:text-xl font-extrabold text-white group-hover:text-gold-bright transition-colors">قسم بنك الأسئلة</h3>
+            <p class="text-xs sm:text-sm text-gray-400 mt-0.5">50 صح وخطأ + 50 اختر بالحل والتعليل</p>
+          </div>
+        </div>
+        <i class="fa-solid fa-chevron-left text-gold/70 group-hover:translate-x-[-4px] transition-transform"></i>
+      </button>
+
+      <!-- قسم 3: أهم الأجزاء والرسومات -->
+      <button id="tab-btn-highlights" onclick="switchMainTab('highlights')" 
+        class="gold-border-glow rounded-2xl p-5 text-right bg-royal-card flex items-center justify-between group cursor-pointer">
+        <div class="flex items-center gap-4">
+          <div class="w-13 h-13 p-3.5 rounded-2xl bg-gold/15 border border-gold/40 text-gold group-hover:bg-gold group-hover:text-royal-black transition-colors">
+            <i class="fa-solid fa-diagram-project text-xl"></i>
+          </div>
+          <div>
+            <h3 class="text-lg sm:text-xl font-extrabold text-white group-hover:text-gold-bright transition-colors">أهم الأجزاء والرسومات</h3>
+            <p class="text-xs sm:text-sm text-gray-400 mt-0.5">مخططات المنهج، القواعد، وأشكال الامتحان</p>
+          </div>
+        </div>
+        <i class="fa-solid fa-chevron-left text-gold/70 group-hover:translate-x-[-4px] transition-transform"></i>
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== المحتوى التفاعلي المتغير ==================== -->
+  <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pb-16 flex-grow">
+
+    <!-- ============================================================ -->
+    <!-- 1. قسم الملخصات (Summaries Section)                          -->
+    <!-- ============================================================ -->
+    <div id="section-summaries" class="animate-fade-in">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div>
+          <h2 class="text-2xl font-black gold-gradient-text flex items-center gap-2.5">
+            <i class="fa-solid fa-layer-group text-gold"></i>
+            <span>ملخصات وحدات المنهج الدراسي</span>
+          </h2>
+          <p class="text-sm text-gray-400 mt-1">اضغط على أي وحدة لفتح الشرح التفصيلي والمصطلحات الإنجليزية الهامة</p>
+        </div>
+        <div class="relative w-full sm:w-72">
+          <input type="text" id="unit-search" oninput="filterUnits()" placeholder="ابحث في الوحدات أو المصطلحات..." 
+            class="w-full bg-royal-card border border-gold/30 focus:border-gold rounded-xl py-2.5 pr-10 pl-4 text-sm text-white placeholder-gray-500 outline-none transition-colors" />
+          <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-3 text-gold/70 text-sm"></i>
+        </div>
+      </div>
+
+      <!-- شبكة بطاقات الوحدات الثمانية -->
+      <div id="units-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- يتم توليد الوحدات ديناميكياً عبر JS -->
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 2. قسم بنك الأسئلة (Interactive Question Bank)               -->
+    <!-- ============================================================ -->
+    <div id="section-qbank" class="hidden animate-fade-in">
+      <!-- شريط التحكم والنتيجة الحية -->
+      <div class="bg-royal-card border border-gold/35 rounded-3xl p-5 sm:p-6 mb-6 shadow-xl">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div>
+            <h2 class="text-2xl font-black gold-gradient-text flex items-center gap-2.5">
+              <i class="fa-solid fa-award text-gold"></i>
+              <span>بنك الأسئلة التفاعلي (100 سؤال)</span>
+            </h2>
+            <p class="text-sm text-gray-400 mt-1">اختر الإجابة ليظهر لك التقييم الفوري مع التعليل الكامل من المنهج</p>
+          </div>
+
+          <!-- عداد النتيجة -->
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="bg-royal-black border border-emerald-500/40 rounded-2xl px-4 py-2 text-center">
+              <span class="text-xs text-gray-400 block">إجابات صحيحة</span>
+              <span id="score-correct" class="text-lg font-black text-emerald-400">0</span>
+            </div>
+            <div class="bg-royal-black border border-rose-500/40 rounded-2xl px-4 py-2 text-center">
+              <span class="text-xs text-gray-400 block">إجابات خاطئة</span>
+              <span id="score-wrong" class="text-lg font-black text-rose-400">0</span>
+            </div>
+            <div class="bg-royal-black border border-gold/40 rounded-2xl px-4 py-2 text-center">
+              <span class="text-xs text-gray-400 block">تم حله</span>
+              <span id="score-total" class="text-lg font-black text-gold-bright">0 / 100</span>
+            </div>
+            <button onclick="resetQuiz()" class="px-4 py-2.5 rounded-xl bg-royal-elevated hover:bg-gold hover:text-royal-black border border-gold/40 text-gold text-xs font-bold transition-all cursor-pointer">
+              <i class="fa-solid fa-rotate-right ml-1"></i> إعادة الاختبار
+            </button>
+          </div>
+        </div>
+
+        <!-- أزرار التبديل بين صح وخطأ واختر + الفلترة -->
+        <div class="mt-6 pt-5 border-t border-gold/20 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+          <div class="flex gap-2.5">
+            <button id="qtype-tf" onclick="setQuestionType('tf')" class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl font-bold text-sm gold-btn cursor-pointer">
+              <i class="fa-solid fa-check-double ml-1.5"></i> صح وخطأ (50 سؤال)
+            </button>
+            <button id="qtype-mcq" onclick="setQuestionType('mcq')" class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl font-bold text-sm bg-royal-elevated text-gray-300 border border-gold/30 hover:border-gold cursor-pointer">
+              <i class="fa-solid fa-circle-dot ml-1.5"></i> اختر من متعدد (50 سؤال)
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2.5">
+            <select id="q-unit-filter" onchange="renderQuestions()" class="bg-royal-black border border-gold/35 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-gold-light outline-none focus:border-gold">
+              <option value="all">كل الوحدات (All Units)</option>
+              <option value="Unit 1">Unit 1: Communication & C.V</option>
+              <option value="Unit 2">Unit 2: Memo & Letter of Credit</option>
+              <option value="Unit 3">Unit 3: Industry & Management</option>
+              <option value="Unit 4">Unit 4: Levels of Managers & Planning</option>
+              <option value="Unit 5">Unit 5: Organization & Leadership</option>
+              <option value="Unit 6">Unit 6: Control & Material Management</option>
+              <option value="Unit 7">Unit 7: Personnel & Marketing</option>
+              <option value="Unit 8">Unit 8: Economics & Supply/Demand</option>
+              <option value="Grammar">قواعد الجرامر (Grammar)</option>
+            </select>
+
+            <button onclick="revealAllCurrent()" class="px-3.5 py-2.5 rounded-xl bg-gold/15 hover:bg-gold/25 border border-gold/40 text-gold-bright text-xs font-bold whitespace-nowrap cursor-pointer">
+              <i class="fa-solid fa-eye ml-1"></i> إظهار الكل
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- قائمة الأسئلة -->
+      <div id="questions-container" class="space-y-4">
+        <!-- يتم توليد الأسئلة عبر JS -->
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 3. قسم أهم الأجزاء والرسومات المتوقعة (Highlights & Diagrams) -->
+    <!-- ============================================================ -->
+    <div id="section-highlights" class="hidden animate-fade-in">
+      <div class="mb-6">
+        <h2 class="text-2xl font-black gold-gradient-text flex items-center gap-2.5">
+          <i class="fa-solid fa-gem text-gold"></i>
+          <span>أهم الرسومات التوضيحية، القواعد، وأشكال الامتحان</span>
+        </h2>
+        <p class="text-sm text-gray-400 mt-1">اضغط على أي بطاقة لاستعراض المخططات بالأمثلة والتدريبات المتوقعة</p>
+      </div>
+
+      <!-- أزرار التبويب الفرعية لأهم الأجزاء -->
+      <div class="flex flex-wrap gap-3 mb-7">
+        <button id="hl-btn-diagrams" onclick="switchHighlightSub('diagrams')" class="px-5 py-2.5 rounded-xl font-bold text-sm gold-btn cursor-pointer">
+          <i class="fa-solid fa-sitemap ml-1.5"></i> أهم الرسومات والمخططات (5 مخططات)
+        </button>
+        <button id="hl-btn-grammar" onclick="switchHighlightSub('grammar')" class="px-5 py-2.5 rounded-xl font-bold text-sm bg-royal-card text-gray-300 border border-gold/30 hover:border-gold cursor-pointer">
+          <i class="fa-solid fa-spell-check ml-1.5"></i> ملخص قواعد الجرامر المقررة
+        </button>
+        <button id="hl-btn-patterns" onclick="switchHighlightSub('patterns')" class="px-5 py-2.5 rounded-xl font-bold text-sm bg-royal-card text-gray-300 border border-gold/30 hover:border-gold cursor-pointer">
+          <i class="fa-solid fa-file-signature ml-1.5"></i> أشكال الامتحان والمتضادات الهامة
+        </button>
+      </div>
+
+      <!-- أ) الرسومات والمخططات التفاعلية -->
+      <div id="hl-sub-diagrams" class="space-y-6">
+        
+        <!-- رسم 1: مخطط عملية التواصل -->
+        <div class="gold-border-glow rounded-3xl bg-royal-card p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-gold/20">
+            <h3 class="text-lg sm:text-xl font-extrabold text-gold-bright">
+              1. مخطط عملية التواصل <span class="en-text text-sm text-gray-300">(Communication Process - Unit 1)</span>
+            </h3>
+            <span class="text-xs px-3 py-1 rounded-full bg-gold/15 text-gold border border-gold/30">موضع سؤال أساسي</span>
+          </div>
+          
+          <!-- رسم توضيحي تفاعلي -->
+          <div class="bg-royal-black/90 rounded-2xl p-5 border border-gold/20 overflow-x-auto">
+            <div class="min-w-[680px] flex flex-col items-center">
+              <div class="flex items-center justify-between w-full gap-2">
+                <div class="flex-1 bg-royal-elevated border-2 border-gold rounded-2xl p-3 text-center">
+                  <i class="fa-solid fa-user-tie text-gold text-xl mb-1"></i>
+                  <div class="en-text font-bold text-gold-bright text-sm">Sender</div>
+                  <div class="text-[11px] text-gray-300">المرسل (مُصدر الرسالة)</div>
+                </div>
+                <div class="text-center px-1">
+                  <div class="en-text text-[11px] text-sky-400 font-semibold">Encoding</div>
+                  <i class="fa-solid fa-arrow-left text-gold text-lg"></i>
+                </div>
+                <div class="flex-1 bg-royal-elevated border border-gold/50 rounded-2xl p-3 text-center">
+                  <i class="fa-solid fa-envelope-open-text text-gold text-xl mb-1"></i>
+                  <div class="en-text font-bold text-white text-sm">Message</div>
+                  <div class="text-[11px] text-gray-300">الرسالة (بيانات وأفكار)</div>
+                </div>
+                <div class="text-center px-1">
+                  <i class="fa-solid fa-arrow-left text-gold text-lg"></i>
+                </div>
+                <div class="flex-1 bg-royal-elevated border border-gold/50 rounded-2xl p-3 text-center">
+                  <i class="fa-solid fa-tower-broadcast text-gold text-xl mb-1"></i>
+                  <div class="en-text font-bold text-white text-sm">Channel</div>
+                  <div class="text-[11px] text-gray-300">القناة (مكتوبة/شفهية/بصرية)</div>
+                </div>
+                <div class="text-center px-1">
+                  <div class="en-text text-[11px] text-emerald-400 font-semibold">Decoding</div>
+                  <i class="fa-solid fa-arrow-left text-gold text-lg"></i>
+                </div>
+                <div class="flex-1 bg-royal-elevated border-2 border-gold rounded-2xl p-3 text-center">
+                  <i class="fa-solid fa-user-check text-gold text-xl mb-1"></i>
+                  <div class="en-text font-bold text-gold-bright text-sm">Receiver</div>
+                  <div class="text-[11px] text-gray-300">المستقبل (يفسر الرسالة)</div>
+                </div>
+              </div>
+
+              <!-- الضوضاء والتغذية الراجعة -->
+              <div class="w-full mt-4 pt-3 border-t border-dashed border-gold/25 flex items-center justify-around gap-4">
+                <div class="bg-rose-950/50 border border-rose-500/40 rounded-xl px-4 py-2 text-center">
+                  <span class="en-text text-xs font-bold text-rose-300"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Noise (الضوضاء)</span>
+                  <p class="text-[11px] text-gray-300">تعترض القناة وتسبب تشويش وفهم خاطئ</p>
+                </div>
+                <div class="bg-emerald-950/50 border border-emerald-500/40 rounded-xl px-4 py-2 text-center">
+                  <span class="en-text text-xs font-bold text-emerald-300"><i class="fa-solid fa-reply mr-1"></i> Feedback / Response</span>
+                  <p class="text-[11px] text-gray-300">رد المستقبل على المرسل لبدء التفاعل</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-3 text-xs sm:text-sm text-gray-300 bg-royal-elevated/60 p-3.5 rounded-xl border-r-4 border-gold">
+            <strong class="text-gold-bright">أمثلة وأسئلة الامتحان:</strong>
+            من يقوم بـ <span class="en-text text-gold">Decoding</span>؟ الإجابة: <span class="en-text font-bold">Receiver</span>.
+            أمثلة القنوات: <span class="en-text">Written</span> (Letters, e-mails)، <span class="en-text">Verbal</span> (Telephone, radio)، <span class="en-text">Visual</span> (Graphs, charts, maps, logos).
+          </div>
+        </div>
+
+        <!-- رسم 2: دورة الاعتماد المستندي -->
+        <div class="gold-border-glow rounded-3xl bg-royal-card p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-gold/20">
+            <h3 class="text-lg sm:text-xl font-extrabold text-gold-bright">
+              2. دورة الاعتماد المستندي <span class="en-text text-sm text-gray-300">(L.C 9-Step Cycle - Unit 2)</span>
+            </h3>
+            <span class="text-xs px-3 py-1 rounded-full bg-gold/15 text-gold border border-gold/30">التجارة الدولية والبنوك</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-royal-black/90 p-5 rounded-2xl border border-gold/20">
+            <div class="space-y-2.5">
+              <div class="p-3 rounded-xl bg-royal-elevated border border-gold/30 flex items-center justify-between">
+                <div>
+                  <span class="en-text font-bold text-gold-bright text-sm">1. Applicant (المشتري)</span>
+                  <p class="text-xs text-gray-300">يتقدم بطلب فتح الاعتماد لبنكه في بلده</p>
+                </div>
+                <i class="fa-solid fa-cart-shopping text-gold"></i>
+              </div>
+              <div class="p-3 rounded-xl bg-royal-elevated border border-gold/30 flex items-center justify-between">
+                <div>
+                  <span class="en-text font-bold text-gold-bright text-sm">2. Issuing Bank (البنك المُصدر)</span>
+                  <p class="text-xs text-gray-300">بنك المشتري؛ يراجع الضمانات ويصدر الاعتماد</p>
+                </div>
+                <i class="fa-solid fa-building-columns text-gold"></i>
+              </div>
+              <div class="p-3 rounded-xl bg-royal-elevated border border-gold/30 flex items-center justify-between">
+                <div>
+                  <span class="en-text font-bold text-gold-bright text-sm">3. Advising / Confirming Bank</span>
+                  <p class="text-xs text-gray-300">بنك البائع؛ يخطر البائع ويفحص مستندات الشحن</p>
+                </div>
+                <i class="fa-solid fa-landmark text-gold"></i>
+              </div>
+              <div class="p-3 rounded-xl bg-royal-elevated border border-gold/30 flex items-center justify-between">
+                <div>
+                  <span class="en-text font-bold text-gold-bright text-sm">4. Beneficiary (البائع / المستفيد)</span>
+                  <p class="text-xs text-gray-300">يشحن البضاعة ويقدم المستندات ليقبض الثمن</p>
+                </div>
+                <i class="fa-solid fa-industry text-gold"></i>
+              </div>
+            </div>
+
+            <div class="bg-royal-elevated/60 rounded-xl p-4 border border-gold/20">
+              <h4 class="text-sm font-bold text-gold-bright mb-2">الخطوات التسع بالترتيب (9 Steps):</h4>
+              <ol class="text-xs text-gray-300 space-y-1.5 list-decimal list-inside">
+                <li><span class="en-text font-semibold text-white">Sale Contract:</span> عقد البيع بين المشتري والبائع.</li>
+                <li><span class="en-text font-semibold text-white">L/C Application:</span> المشتري يطلب فتح اعتماد من بنكه.</li>
+                <li><span class="en-text font-semibold text-white">Issuing L/C:</span> البنك المُصدر يرسل الاعتماد لبنك البائع.</li>
+                <li><span class="en-text font-semibold text-white">Advising L/C:</span> بنك البائع يخطر البائع بوصول الاعتماد.</li>
+                <li><span class="en-text font-semibold text-white">Shipment:</span> البائع يشحن البضاعة للمشتري.</li>
+                <li><span class="en-text font-semibold text-white">Presentation of Documents:</span> البائع يسلم المستندات لبنكه.</li>
+                <li><span class="en-text font-semibold text-white">Sending Documents:</span> بنك البائع يرسل المستندات للبنك المُصدر.</li>
+                <li><span class="en-text font-semibold text-white">Payment Release:</span> فحص المستندات وتحويل المال للبائع.</li>
+                <li><span class="en-text font-semibold text-white">Document Release:</span> تسليم المستندات للمشتري لاستلام البضاعة.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <!-- رسم 3: الهيكل التنظيمي للرقابة -->
+        <div class="gold-border-glow rounded-3xl bg-royal-card p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-gold/20">
+            <h3 class="text-lg sm:text-xl font-extrabold text-gold-bright">
+              3. الهيكل التنظيمي للرقابة <span class="en-text text-sm text-gray-300">(Control Organizational Chart - Unit 6)</span>
+            </h3>
+            <span class="text-xs px-3 py-1 rounded-full bg-gold/15 text-gold border border-gold/30">رسم صفحة 81 بالكتاب</span>
+          </div>
+
+          <div class="bg-royal-black/90 rounded-2xl p-5 border border-gold/20 overflow-x-auto">
+            <div class="min-w-[720px] flex flex-col items-center">
+              <!-- قمة الهرم -->
+              <div class="px-8 py-3 rounded-2xl bg-gradient-to-r from-gold-dark via-gold to-gold-dark text-royal-black font-black text-base shadow-lg">
+                <span class="en-text">General Manager</span> (المدير العام - الرقابة الشاملة)
+              </div>
+              <div class="h-6 w-0.5 bg-gold"></div>
+              <div class="w-4/5 h-0.5 bg-gold"></div>
+
+              <!-- الإدارات الخمس -->
+              <div class="grid grid-cols-5 gap-3 w-full mt-3">
+                <div class="flex flex-col items-center">
+                  <div class="bg-royal-elevated border border-gold/50 rounded-xl p-2.5 text-center w-full">
+                    <div class="en-text text-xs font-bold text-gold-bright">Administrative Dept.</div>
+                    <div class="text-[10px] text-gray-400">الإدارة الإدارية</div>
+                  </div>
+                  <div class="h-3 w-0.5 bg-gold/50"></div>
+                  <div class="bg-royal-card border border-gray-700 rounded-lg px-2 py-1 text-[11px] en-text text-gray-300">Manager → Staff</div>
+                </div>
+
+                <div class="flex flex-col items-center">
+                  <div class="bg-royal-elevated border border-gold/50 rounded-xl p-2.5 text-center w-full">
+                    <div class="en-text text-xs font-bold text-gold-bright">Finance Dept.</div>
+                    <div class="text-[10px] text-gray-400">الإدارة المالية</div>
+                  </div>
+                  <div class="h-3 w-0.5 bg-gold/50"></div>
+                  <div class="bg-royal-card border border-gray-700 rounded-lg px-2 py-1 text-[11px] en-text text-gray-300">Manager → Accountant</div>
+                </div>
+
+                <div class="flex flex-col items-center">
+                  <div class="bg-royal-elevated border border-gold/50 rounded-xl p-2.5 text-center w-full">
+                    <div class="en-text text-xs font-bold text-gold-bright">Purchasing Dept.</div>
+                    <div class="text-[10px] text-gray-400">إدارة المشتريات</div>
+                  </div>
+                  <div class="h-3 w-0.5 bg-gold/50"></div>
+                  <div class="bg-royal-card border border-gray-700 rounded-lg px-2 py-1 text-[11px] en-text text-gray-300">Manager → Purchaser</div>
+                </div>
+
+                <div class="flex flex-col items-center">
+                  <div class="bg-royal-elevated border border-gold/50 rounded-xl p-2.5 text-center w-full">
+                    <div class="en-text text-xs font-bold text-gold-bright">Sales & Marketing</div>
+                    <div class="text-[10px] text-gray-400">المبيعات والتسويق</div>
+                  </div>
+                  <div class="h-3 w-0.5 bg-gold/50"></div>
+                  <div class="bg-royal-card border border-gray-700 rounded-lg px-2 py-1 text-[11px] en-text text-gray-300">Manager → Sales Reps</div>
+                </div>
+
+                <div class="flex flex-col items-center">
+                  <div class="bg-royal-elevated border border-gold/50 rounded-xl p-2.5 text-center w-full">
+                    <div class="en-text text-xs font-bold text-gold-bright">Stores & Warehouse</div>
+                    <div class="text-[10px] text-gray-400">المخازن والمستودعات</div>
+                  </div>
+                  <div class="h-3 w-0.5 bg-gold/50"></div>
+                  <div class="bg-royal-card border border-gray-700 rounded-lg px-2 py-1 text-[11px] en-text text-gray-300">Manager → Inv. Controller</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-3 text-xs sm:text-sm text-gray-300 bg-royal-elevated/60 p-3.5 rounded-xl border-r-4 border-gold">
+            <strong class="text-gold-bright">أسئلة الكتاب على الرسم:</strong>
+            1) من يشرف على <span class="en-text">Sales Representatives</span>؟ الإجابة: <span class="en-text font-bold">Sales & Marketing Manager</span>.
+            2) لمن يرفع <span class="en-text">Inventory Controller</span> تقاريره؟ الإجابة: <span class="en-text font-bold">Stores & Warehouse Manager</span>.
+            3) من يمتلك الرقابة الشاملة؟ الإجابة: <span class="en-text font-bold">General Manager</span>.
+          </div>
+        </div>
+
+        <!-- رسم 4 و 5: مخطط HR + نموذج المذكرة وخطاب التغطية -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- مخطط إدارة الأفراد -->
+          <div class="gold-border-glow rounded-3xl bg-royal-card p-6">
+            <h3 class="text-lg font-extrabold text-gold-bright mb-3 pb-2 border-b border-gold/20">
+              4. مخطط إدارة الأفراد <span class="en-text text-xs text-gray-400">(HR Diagram - Unit 7)</span>
+            </h3>
+            <div class="space-y-2.5 text-xs sm:text-sm">
+              <div class="p-3 rounded-xl bg-royal-black border border-gold/25">
+                <span class="en-text font-bold text-gold">1. Resourcing:</span>
+                <span class="text-gray-300"> Manpower planning, recruitment, selection (تخطيط واستقطاب واختيار).</span>
+              </div>
+              <div class="p-3 rounded-xl bg-royal-black border border-gold/25">
+                <span class="en-text font-bold text-gold">2. Rewards & Benefits:</span>
+                <span class="text-gray-300"> Salary, wages, fringe benefits, incentives (رواتب ومزايا وحوافز).</span>
+              </div>
+              <div class="p-3 rounded-xl bg-royal-black border border-gold/25">
+                <span class="en-text font-bold text-gold">3. Employee Relations:</span>
+                <span class="text-gray-300"> Human relations, work groups, motivation, welfare (علاقات وتحفيز).</span>
+              </div>
+              <div class="p-3 rounded-xl bg-royal-black border border-gold/25">
+                <span class="en-text font-bold text-gold">4. Training & Development:</span>
+                <span class="text-gray-300"> On-the-job training & outside training (تدريب داخلي وخارجي).</span>
+              </div>
+              <div class="p-3 rounded-xl bg-royal-black border border-gold/25">
+                <span class="en-text font-bold text-gold">5. Work Environment:</span>
+                <span class="text-gray-300"> Safety, health, and well-being (السلامة والصحة وراحة العاملين).</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- نموذج المذكرة وخطاب التغطية -->
+          <div class="gold-border-glow rounded-3xl bg-royal-card p-6">
+            <h3 class="text-lg font-extrabold text-gold-bright mb-3 pb-2 border-b border-gold/20">
+              5. نموذج المذكرة وخطاب التغطية <span class="en-text text-xs text-gray-400">(Memo & Cover Letter)</span>
+            </h3>
+            <div class="bg-royal-black p-4 rounded-2xl border border-gold/30 mb-3 en-text text-xs text-gray-200 space-y-1">
+              <div class="text-gold font-bold text-sm mb-1 border-b border-gold/20 pb-1">MEMORANDUM (Intra-office)</div>
+              <div><strong class="text-gold-bright">To:</strong> Customers / Staff</div>
+              <div><strong class="text-gold-bright">From:</strong> Manager Name</div>
+              <div><strong class="text-gold-bright">Date:</strong> May 12, 2026</div>
+              <div><strong class="text-gold-bright">Subject:</strong> Clear & Specific Title</div>
+            </div>
+            <div class="text-xs text-gray-300 space-y-1.5 leading-relaxed">
+              <p><strong class="text-gold-bright">قواعد خطاب التغطية (Covering Letter - 12 خطوة):</strong></p>
+              <ul class="list-disc list-inside space-y-1">
+                <li>عنوانك في أعلى اليمين أو المنتصف (بدون كتابة اسمك في الأعلى).</li>
+                <li>التاريخ يُكتب بالحروف (<span class="en-text">12 May 2026</span>) وليس بالأرقام فقط.</li>
+                <li>الرقم المرجعي يُكتب بصيغة (<span class="en-text">Your ref: 01234</span>).</li>
+                <li>المرفقات في النهاية تُكتب بصيغة (<span class="en-text">Enc: 2</span>).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ب) ملخص قواعد الجرامر المقررة -->
+      <div id="hl-sub-grammar" class="hidden grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="gold-border-glow rounded-2xl bg-royal-card p-5">
+          <h4 class="text-base font-extrabold text-gold-bright mb-2">1. جمل الغرض <span class="en-text text-xs text-gray-400">(Purpose Clauses - Unit 3)</span></h4>
+          <p class="text-xs text-gray-300 mb-2">نستخدم <span class="en-text text-gold font-bold">to</span> أو <span class="en-text text-gold font-bold">in order to</span> متبوعة بـ <strong>المصدر بدون فاعل</strong>، بينما <span class="en-text text-gold font-bold">so that</span> يتبعها <strong>فاعل + فعل ناقص + مصدر</strong>.</p>
+          <div class="bg-royal-black p-3 rounded-xl en-text text-xs text-gray-200 space-y-1">
+            <div>• Machines were invented <span class="text-gold font-bold">to / in order to</span> do hard jobs.</div>
+            <div>• Farmers worked in factories <span class="text-gold font-bold">so that they could</span> earn more.</div>
+          </div>
+        </div>
+
+        <div class="gold-border-glow rounded-2xl bg-royal-card p-5">
+          <h4 class="text-base font-extrabold text-gold-bright mb-2">2. أدوات التعريف والتنكير <span class="en-text text-xs text-gray-400">(Articles - Unit 3)</span></h4>
+          <p class="text-xs text-gray-300 mb-2"><span class="en-text text-gold font-bold">a</span> قبل المفرد النكرة الساكن، <span class="en-text text-gold font-bold">an</span> قبل الصوت المتحرك، <span class="en-text text-gold font-bold">the</span> للمحدد والفريد، و<strong>بدون أداة</strong> للأسماء غير المعدودة والمعاني العامة.</p>
+          <div class="bg-royal-black p-3 rounded-xl en-text text-xs text-gray-200 space-y-1">
+            <div>• Would you like <span class="text-gold font-bold">an</span> omelet? / New York is <span class="text-gold font-bold">a</span> big city.</div>
+            <div>• <span class="text-gold font-bold">[No article]</span> Management is the process of achieving goals.</div>
+          </div>
+        </div>
+
+        <div class="gold-border-glow rounded-2xl bg-royal-card p-5">
+          <h4 class="text-base font-extrabold text-gold-bright mb-2">3. ظروف التكرار والمضارع البسيط <span class="en-text text-xs text-gray-400">(Frequency Adverbs - Unit 4)</span></h4>
+          <p class="text-xs text-gray-300 mb-2">تأتي ظروف التكرار (<span class="en-text">always, usually, often, sometimes, never</span>) <strong>قبل</strong> الفعل الأساسي، ولكنها تأتي <strong>بعد</strong> <span class="en-text">Verb to be</span>.</p>
+          <div class="bg-royal-black p-3 rounded-xl en-text text-xs text-gray-200 space-y-1">
+            <div>• My father <span class="text-gold font-bold">often works</span> late. (قبل الفعل الأساسي)</div>
+            <div>• He <span class="text-gold font-bold">is often</span> late. (بعد Verb to be)</div>
+          </div>
+        </div>
+
+        <div class="gold-border-glow rounded-2xl bg-royal-card p-5">
+          <h4 class="text-base font-extrabold text-gold-bright mb-2">4. أفعال الإلزام والضرورة <span class="en-text text-xs text-gray-400">(Modals - Unit 4 & 6)</span></h4>
+          <p class="text-xs text-gray-300 mb-2"><span class="en-text text-gold font-bold">must / have to</span> للضرورة، <span class="en-text text-rose-400 font-bold">must not</span> للمنع والتحريم، و <span class="en-text text-emerald-400 font-bold">don't have to</span> لعدم وجود ضرورة (اختياري).</p>
+          <div class="bg-royal-black p-3 rounded-xl en-text text-xs text-gray-200 space-y-1">
+            <div>• You <span class="text-rose-400 font-bold">must not</span> talk during exams. (ممنوع)</div>
+            <div>• It is optional; you <span class="text-emerald-400 font-bold">don't have to</span> do it. (غير ضروري)</div>
+          </div>
+        </div>
+
+        <div class="gold-border-glow rounded-2xl bg-royal-card p-5">
+          <h4 class="text-base font-extrabold text-gold-bright mb-2">5. الأفعال المركبة القابلة للفصل <span class="en-text text-xs text-gray-400">(Phrasal Verbs - Unit 5)</span></h4>
+          <p class="text-xs text-gray-300 mb-2">الاسم المفعول يوضع في المنتصف أو النهاية، أما <strong>الضمير (it, him, them)</strong> فيجب وضعه <strong>في المنتصف فقط</strong>.</p>
+          <div class="bg-royal-black p-3 rounded-xl en-text text-xs text-gray-200 space-y-1">
+            <div>• I called <span class="text-gold font-bold">Ahmad up</span> / called <span class="text-gold font-bold">up Ahmad</span>. ✅</div>
+            <div>• I called <span class="text-emerald-400 font-bold">him up</span>. ✅ &nbsp;|&nbsp; I called <span class="text-rose-400 line-through">up him</span>. ❌</div>
+          </div>
+        </div>
+
+        <div class="gold-border-glow rounded-2xl bg-royal-card p-5">
+          <h4 class="text-base font-extrabold text-gold-bright mb-2">6. الجمل الشرطية وضمائر الوصل <span class="en-text text-xs text-gray-400">(Conditionals & Relative - Unit 6 & 7)</span></h4>
+          <p class="text-xs text-gray-300 mb-2"><span class="en-text">Type 1: Present → will</span> | <span class="en-text">Type 2: Past → would</span> | <span class="en-text">Type 3: Past Perfect → would have + P.P.</span></p>
+          <div class="bg-royal-black p-3 rounded-xl en-text text-xs text-gray-200 space-y-1">
+            <div>• <span class="text-gold font-bold">Unless</span> = If not &nbsp;|&nbsp; <span class="text-gold font-bold">Suppose</span> = If</div>
+            <div>• <span class="text-gold font-bold">who</span> (عاقل) | <span class="text-gold font-bold">which</span> (غير عاقل) | <span class="text-gold font-bold">whose</span> (ملكية)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ج) أشكال الامتحان والمتضادات الهامة -->
+      <div id="hl-sub-patterns" class="hidden space-y-6">
+        <div class="gold-border-glow rounded-3xl bg-royal-card p-6">
+          <h3 class="text-lg font-extrabold text-gold-bright mb-4">أهم المتضادات المقررة في الكتاب <span class="en-text text-xs text-gray-400">(Key Antonyms / Opposites)</span></h3>
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 en-text text-xs sm:text-sm">
+            <div class="bg-royal-black p-3 rounded-xl border border-gold/25 flex justify-between"><span>majority</span><span class="text-gold font-bold">minority</span></div>
+            <div class="bg-royal-black p-3 rounded-xl border border-gold/25 flex justify-between"><span>grow</span><span class="text-gold font-bold">diminish</span></div>
+            <div class="bg-royal-black p-3 rounded-xl border border-gold/25 flex justify-between"><span>input</span><span class="text-gold font-bold">output</span></div>
+            <div class="bg-royal-black p-3 rounded-xl border border-gold/25 flex justify-between"><span>major</span><span class="text-gold font-bold">minor</span></div>
+            <div class="bg-royal-black p-3 rounded-xl border border-gold/25 flex justify-between"><span>increase</span><span class="text-gold font-bold">decrease</span></div>
+            <div class="bg-royal-black p-3 rounded-xl border border-gold/25 flex justify-between"><span>former</span><span class="text-gold font-bold">latter</span></div>
+            <div class="bg-royal-black p-3 rounded-xl border border-gold/25 flex justify-between"><span>positive</span><span class="text-gold font-bold">negative</span></div>
+            <div class="bg-royal-black p-3 rounded-xl border border-gold/25 flex justify-between"><span>compatible</span><span class="text-gold font-bold">incompatible</span></div>
+            <div class="bg-royal-black p-3 rounded-xl border border-gold/25 flex justify-between"><span>capable</span><span class="text-gold font-bold">incapable</span></div>
+            <div class="bg-royal-black p-3 rounded-xl border border-gold/25 flex justify-between"><span>polite</span><span class="text-gold font-bold">impolite</span></div>
+            <div class="bg-royal-black p-3 rounded-xl border border-gold/25 flex justify-between"><span>organized</span><span class="text-gold font-bold">disorganized</span></div>
+            <div class="bg-royal-black p-3 rounded-xl border border-gold/25 flex justify-between"><span>purchaser</span><span class="text-gold font-bold">seller</span></div>
+          </div>
+        </div>
+
+        <div class="gold-border-glow rounded-3xl bg-royal-card p-6">
+          <h3 class="text-lg font-extrabold text-gold-bright mb-3">أشكال الأسئلة المقالية والموضوعية المتوقعة</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-gray-300">
+            <div class="bg-royal-black p-4 rounded-2xl border border-gold/25">
+              <div class="font-bold text-gold-bright mb-1">1. سؤال كتابة التعريفات (Writing Definitions - Unit 7):</div>
+              <p class="mb-2">يتكون التعريف من 3 أجزاء: <strong>المصطلح + فعل (is/are) + الفئة العامة + ضمير وصل والخاصية المميزة</strong>.</p>
+              <div class="en-text text-xs bg-royal-elevated p-2.5 rounded-lg text-gray-200">
+                <strong>Marketing</strong> <span class="text-gold">is</span> <u>a business activity</u> <em>that deals with the promotion and selling of a product or service</em>.
+              </div>
+            </div>
+            <div class="bg-royal-black p-4 rounded-2xl border border-gold/25">
+              <div class="font-bold text-gold-bright mb-1">2. سؤال تصحيح الأخطاء الإملائية والترقيم (Spelling & Punctuation):</div>
+              <p class="mb-2">تأتي جمل أو كلمات بها أخطاء شائعة في الكتاب، انتبه لكتابتها الصحيحة:</p>
+              <div class="en-text text-xs bg-royal-elevated p-2.5 rounded-lg text-gray-200">
+                recieve → <span class="text-emerald-400 font-bold">receive</span> | stratigy → <span class="text-emerald-400 font-bold">strategy</span> | skedule → <span class="text-emerald-400 font-bold">schedule</span> | comptition → <span class="text-emerald-400 font-bold">competition</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ==================== الفوتر وروابط التواصل الملكية ==================== -->
+  <footer class="border-t border-gold/30 bg-royal-dark/95 py-8 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="text-center md:text-right">
+        <div class="text-lg font-black gold-gradient-text">منصة العقرب السندال</div>
+        <p class="text-xs text-gray-400 mt-1">مادة اللغة الإنجليزية (English 1) • الفرقة الأولى</p>
+      </div>
+
+      <!-- أزرار التواصل الاجتماعي السيمبل والجذابة -->
+      <div class="flex flex-wrap items-center justify-center gap-3.5">
+        <!-- واتساب -->
+        <a href="https://wa.me/201117632401" target="_blank" rel="noopener noreferrer"
+          class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-royal-card border border-gold/35 hover:border-emerald-400 hover:bg-emerald-950/30 text-gray-200 hover:text-emerald-300 transition-all group shadow-md">
+          <i class="fa-brands fa-whatsapp text-lg text-emerald-400 group-hover:scale-110 transition-transform"></i>
+          <span class="en-text text-xs sm:text-sm font-semibold">+201117632401</span>
+        </a>
+
+        <!-- فيسبوك -->
+        <a href="https://www.facebook.com/ABN.1.SAYED?mibextid=ZbWKwL" target="_blank" rel="noopener noreferrer"
+          class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-royal-card border border-gold/35 hover:border-blue-400 hover:bg-blue-950/30 text-gray-200 hover:text-blue-300 transition-all group shadow-md">
+          <i class="fa-brands fa-facebook-f text-lg text-blue-400 group-hover:scale-110 transition-transform"></i>
+          <span class="text-xs sm:text-sm font-bold">Facebook</span>
+        </a>
+
+        <!-- إنستجرام -->
+        <a href="https://www.instagram.com/xx__abn_sayed__xx?knvt=MWo3eWc2dHB3cG11eg==" target="_blank" rel="noopener noreferrer"
+          class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-royal-card border border-gold/35 hover:border-pink-400 hover:bg-pink-950/30 text-gray-200 hover:text-pink-300 transition-all group shadow-md">
+          <i class="fa-brands fa-instagram text-lg text-pink-400 group-hover:scale-110 transition-transform"></i>
+          <span class="text-xs sm:text-sm font-bold">Instagram</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== نافذة منبثقة (Modal) لعرض تفاصيل الوحدة كاملة ==================== -->
+  <div id="unit-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-royal-card border-2 border-gold/50 rounded-3xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden animate-fade-in">
+      <!-- رأس النافذة -->
+      <div class="px-6 py-4 bg-royal-elevated border-b border-gold/30 flex items-center justify-between">
+        <div>
+          <span id="modal-unit-badge" class="text-xs font-bold text-gold uppercase tracking-wider en-text">UNIT 1</span>
+          <h3 id="modal-unit-title" class="text-xl font-black text-white">عنوان الوحدة</h3>
+        </div>
+        <button onclick="closeUnitModal()" class="w-9 h-9 rounded-xl bg-royal-black border border-gold/30 text-gold hover:bg-gold hover:text-royal-black flex items-center justify-center transition-colors cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <!-- محتوى النافذة -->
+      <div id="modal-unit-body" class="p-6 overflow-y-auto space-y-5 text-sm leading-relaxed text-gray-200">
+        <!-- يُملأ ديناميكياً -->
+      </div>
+      <!-- تذييل النافذة -->
+      <div class="px-6 py-3.5 bg-royal-elevated border-t border-gold/20 flex justify-between items-center">
+        <button onclick="goToUnitQuestions()" class="px-4 py-2 rounded-xl gold-btn text-xs cursor-pointer">
+          <i class="fa-solid fa-list-check ml-1"></i> تدرب على أسئلة هذه الوحدة
+        </button>
+        <button onclick="closeUnitModal()" class="px-4 py-2 rounded-xl bg-royal-black border border-gray-700 text-gray-300 hover:text-white text-xs font-bold cursor-pointer">
+          إغلاق
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== منطق البيانات والتفاعل (JavaScript) ==================== -->
+  <script>
+    // بيانات ملخصات الوحدات الثمانية
+    const unitsData = [
+      {
+        id: 'Unit 1',
+        number: 'UNIT 1',
+        titleAr: 'التواصل والسيرة الذاتية',
+        titleEn: 'Communication & C.V.',
+        icon: 'fa-comments',
+        shortDesc: 'عناصر عملية التواصل، قنوات الاتصال، صعوبات التواصل، وكتابة السيرة الذاتية وخطاب التغطية.',
+        lessons: [
+          {
+            heading: 'Lesson 1: Communication (التواصل الفعال)',
+            points: [
+              '<strong>تعريف التواصل:</strong> نقل المعلومات والأفكار وفهم المشاعر والنوايا من شخص أو مكان لآخر (<span class="en-text text-gold">Transferring information & understanding emotions</span>).',
+              '<strong>عناصر عملية التواصل:</strong> المرسل (<span class="en-text">Sender</span>)، التشفير (<span class="en-text">Encoding</span>)، الرسالة (<span class="en-text">Message</span>)، القناة (<span class="en-text">Channel</span>)، فك التشفير (<span class="en-text">Decoding</span> - يقوم به المستقبل)، المستقبل (<span class="en-text">Receiver</span>)، والتغذية الراجعة (<span class="en-text">Feedback</span>).',
+              '<strong>قنوات التواصل:</strong> مكتوبة (<span class="en-text">Written</span>: رسائل، إيميلات)، شفهية (<span class="en-text">Verbal</span>: صوت، هاتف، راديو)، وبصرية (<span class="en-text">Visual</span>: رسوم بيانية، خرائط، شعارات).',
+              '<strong>أسباب صعوبات التواصل:</strong> نقص المعلومات، عدم توضيح الأهداف، عدم الاستماع، الأفكار المسبقة (<span class="en-text">Preconceived ideas</span>)، المصطلحات الفنية المعقدة (<span class="en-text">Industry jargon</span>)، وإرسال معلومات كثيرة دفعة واحدة.'
+            ]
+          },
+          {
+            heading: 'Lesson 2: C.V. & Covering Letter (السيرة الذاتية وخطاب التغطية)',
+            points: [
+              '<strong>هدف السيرة الذاتية (C.V.):</strong> الحصول على مقابلة عمل (<span class="en-text text-gold">To get an interview</span>) عبر الجذب والإقناع؛ لديك 15 ثانية فقط لترك انطباع أول جيد.',
+              '<strong>مكونات السيرة الذاتية:</strong> بيانات الاتصال (<span class="en-text">Contact Heading</span>)، الهدف الوظيفي (<span class="en-text">Career Objective</span>)، ملخص المؤهلات (<span class="en-text">Summary Statement</span>)، الخبرات (<span class="en-text">Work History</span>)، التعليم (<span class="en-text">Education</span>).',
+              '<strong>خطاب التغطية (Covering Letter / Letter of Application):</strong> هو خطاب مبيعات يبيع سيرتك الذاتية، يجب أن يكون صفحة واحدة، مطبوعاً بالكمبيوتر (<span class="en-text">Word-processed</span>) وليس بخط اليد، ويُكتب التاريخ بالحروف لتجنب الخلط بين النظام البريطاني والأمريكي.'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'Unit 2',
+        number: 'UNIT 2',
+        titleAr: 'المذكرة الداخلية والاعتماد المستندي',
+        titleEn: 'Memo & Letter of Credit',
+        icon: 'fa-file-invoice-dollar',
+        shortDesc: 'أنواع المذكرات الداخلية في المنظمة، وأطراف ودورة عمل الاعتماد المستندي في التجارة الدولية.',
+        lessons: [
+          {
+            heading: 'Lesson 1: Memo (المذكرة الداخلية - Intra-office)',
+            points: [
+              '<strong>الاستخدام:</strong> وسيلة اتصال مكتوبة داخلية (<span class="en-text text-gold">Internal written communication</span>) عندما تكون الرسالة معقدة أو تتطلب السرية.',
+              '<strong>الترويسة القياسية:</strong> <span class="en-text">To / From / Date / Subject</span>.',
+              '<strong>أنواع المذكرات:</strong> 1) <span class="en-text">Directive Memos</span> (توجيهية لإعطاء تعليمات)، 2) <span class="en-text">Status Memos</span> (تقرير تقدم العمل <span class="en-text">Progress report</span>)، 3) <span class="en-text">Field & Trip Report Memos</span> (تقارير العمل الميداني أو الرحلات ومصاريفها)، 4) <span class="en-text">Response Memos</span> (للرد على استفسار).'
+            ]
+          },
+          {
+            heading: 'Lesson 2: Letter of Credit - L/C (الاعتماد المستندي)',
+            points: [
+              '<strong>التعريف:</strong> وثيقة يصدرها طرف ثالث محايد (<span class="en-text text-gold">Disinterested third party</span> - البنك) تضمن الدفع للبائع بمجرد تقديم مستندات الشحن المطابقة للشروط.',
+              '<strong>الحماية المزدوجة:</strong> يحمي البائع (ضمان السداد في التجارة الدولية) ويحمي المشتري (لا يُفرج البنك عن المال إلا بعد إثبات الشحن).',
+              '<strong>الأطراف الرئيسية:</strong> المشتري (<span class="en-text">Applicant</span>)، البائع (<span class="en-text">Beneficiary</span>)، البنك المُصدر (<span class="en-text">Issuing Bank</span>)، البنك المُبلّغ/المُعزّز (<span class="en-text">Advising/Confirming/Negotiating Bank</span>)، الوسيط (<span class="en-text">Intermediary</span>)، وكيل الشحن (<span class="en-text">Freight Forwarder</span>)، والناقل (<span class="en-text">Shipper</span>).'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'Unit 3',
+        number: 'UNIT 3',
+        titleAr: 'الصناعة والإدارة',
+        titleEn: 'Industry & Management',
+        icon: 'fa-industry',
+        shortDesc: 'الثورة الصناعية ودور التكنولوجيا، ومفهوم الإدارة ووظائفها الأربع الأساسية.',
+        lessons: [
+          {
+            heading: 'Lesson 1: Industry (الصناعة والتكنولوجيا)',
+            points: [
+              '<strong>الثورة الصناعية:</strong> بدأت في إنجلترا في القرن الـ 18 باختراع المحرك البخاري (<span class="en-text text-gold">Steam engine</span>)، مما حول الناس من الزراعة (<span class="en-text">Agriculture</span>) إلى الصناعة.',
+              '<strong>تحويل الموارد:</strong> تحول الصناعة المواد الخام الطبيعية (خام الحديد، النفط، الفحم، الخشب) إلى سلع استهلاكية (سيارات، بنزين، ورق، أثاث).',
+              '<strong>التكنولوجيا والبقاء:</strong> التكنولوجيا والبحث والتطوير (<span class="en-text">R&D</span>) هما العنصر الأساسي لبقاء ونمو الصناعة؛ الشركات المواكبة تزدهر (<span class="en-text">Flourish</span>) والمتخلفة تفلس (<span class="en-text">Go bankrupt</span>).'
+            ]
+          },
+          {
+            heading: 'Lesson 2: Management (مفهوم الإدارة)',
+            points: [
+              '<strong>التعريف:</strong> عملية تحقيق الأهداف من خلال الآخرين (<span class="en-text text-gold">Achieving goals through people</span>)، وهي علم وفن معاً (<span class="en-text">Science and Art</span>).',
+              '<strong>وظائف الإدارة الأربع:</strong> التخطيط (<span class="en-text">Planning</span>)، التنظيم (<span class="en-text">Organizing</span>)، القيادة (<span class="en-text">Leading</span>)، والرقابة (<span class="en-text">Controlling</span>).'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'Unit 4',
+        number: 'UNIT 4',
+        titleAr: 'مستويات الإدارة والتخطيط',
+        titleEn: 'Levels of Managers & Planning',
+        icon: 'fa-sitemap',
+        shortDesc: 'الهرم الإداري ومهام كل مستوى، وأسس التخطيط الفعال والأسئلة الخمسة للمخططين.',
+        lessons: [
+          {
+            heading: 'Lesson 1: Levels of Managers (مستويات الإدارة الثلاثة)',
+            points: [
+              '<strong>1. الإدارة العليا (<span class="en-text text-gold">Top Management</span>):</strong> رئيس مجلس الإدارة (<span class="en-text">Chairman</span>)، الرئيس، المدير العام، والمدير التنفيذي. مهامهم: وضع الخطط المستقبلية وتنظيم العمل العام.',
+              '<strong>2. الإدارة الوسطى (<span class="en-text text-gold">Middle Management</span>):</strong> مدير الأفراد، مدير التسويق، والمدير المالي. مهامهم: تقديم التعليمات المباشرة واللوائح للإدارة الأولى.',
+              '<strong>3. الإدارة المباشرة (<span class="en-text text-gold">First-Line Management</span>):</strong> مدير المبيعات، الإنتاج، الجودة، المخازن، الصيانة، والنقل. يتعاملون مباشرة مع المشرفين ورؤساء العمال (<span class="en-text">Supervisors & Foremen</span>) للتنفيذ.'
+            ]
+          },
+          {
+            heading: 'Lesson 2: Planning (التخطيط الإداري)',
+            points: [
+              '<strong>الوظيفة الأولى:</strong> التخطيط هو الوظيفة الإدارية الأولى وهو عملية مستمرة (<span class="en-text text-gold">Continuous process</span>) لإعداد المنظمة للمستقبل.',
+              '<strong>أساس التخطيط:</strong> يُبنى التخطيط الفعال على <strong>الحقائق والمعلومات</strong> وليس العواطف والرغبات (<span class="en-text">Facts and information, not emotions or wishes</span>).',
+              '<strong>الأسئلة الخمسة للمخططين:</strong> <span class="en-text">Why? / What (manpower, machinery, finance, materials)? / Where & When? / Who? / How (policies & procedures)?</span>'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'Unit 5',
+        number: 'UNIT 5',
+        titleAr: 'التنظيم والقيادة',
+        titleEn: 'Organization & Leadership',
+        icon: 'fa-users-gear',
+        shortDesc: 'الفرق بين الوصف الوظيفي ومواصفات الوظيفة وتصنيفها، وأنشطة القائد الثلاثة.',
+        lessons: [
+          {
+            heading: 'Lesson 1: Organization (التنظيم)',
+            points: [
+              '<strong>الوظيفة الثانية:</strong> تهدف لوضع الخطط موضع التنفيذ بفعالية وكفاءة (<span class="en-text text-gold">Effectively and efficiently</span>) بتقسيم العمل إلى وظائف رئيسية وفرعية.',
+              '<strong>الوصف الوظيفي (<span class="en-text text-gold">Job Description</span>):</strong> يحدد الواجبات والمسؤوليات والسلطات (<span class="en-text">Duties, responsibilities, authorities</span>).',
+              '<strong>مواصفات شاغل الوظيفة (<span class="en-text text-gold">Job Specification</span>):</strong> يحدد المعرفة والمهارات والخبرات والقدرات المطلوبة في الشخص (<span class="en-text">Knowledge, skills, experience, capabilities</span>).',
+              '<strong>تصنيف الوظائف (<span class="en-text text-gold">Job Classification</span>):</strong> تجميع الوظائف حسب طبيعة العمل (إدارية، فنية، كتابية).'
+            ]
+          },
+          {
+            heading: 'Lesson 2: Leadership (القيادة)',
+            points: [
+              '<strong>الوظيفة الثالثة:</strong> تعظيم قدرات العاملين (<span class="en-text text-gold">Maximizing potentialities</span>) لتحقيق أقصى فعالية.',
+              '<strong>أنشطة القيادة الثلاثة:</strong> 1) التوجيه (<span class="en-text">Directing</span>: وضع الخطط موضع التنفيذ)، 2) التحفيز (<span class="en-text">Motivating</span>: مراعاة الفروق النفسية والاجتماعية للعمال)، 3) التواصل (<span class="en-text">Communicating</span>: يجب أن يكون قناة ثنائية الاتجاه <span class="en-text">Two-way channel</span>).'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'Unit 6',
+        number: 'UNIT 6',
+        titleAr: 'الرقابة وإدارة المواد',
+        titleEn: 'Control & Material Management',
+        icon: 'fa-boxes-stacked',
+        shortDesc: 'خطوات الرقابة والإجراءات التصحيحية، وأنشطة إدارة المواد والمخازن.',
+        lessons: [
+          {
+            heading: 'Lesson 1: Control (الرقابة)',
+            points: [
+              '<strong>الوظيفة الرابعة:</strong> تتكون من 3 خطوات: الإشراف (<span class="en-text">Supervision</span>)، المقارنة بالمعايير (<span class="en-text">Comparison</span>)، واتخاذ الإجراءات التصحيحية (<span class="en-text text-gold">Corrective actions</span>).',
+              '<strong>أمثلة الإجراء التصحيحي:</strong> إضافة خدمة التوصيل للمنازل في مطعم وجبات سريعة لإرضاء العملاء، أو إنذار/استبدال الموظف كثير التأخير.'
+            ]
+          },
+          {
+            heading: 'Lesson 2: Material Management (إدارة المواد)',
+            points: [
+              '<strong>الأنشطة:</strong> الشراء (<span class="en-text">Purchasing</span>)، المناولة (<span class="en-text">Handling</span>)، التخزين (<span class="en-text">Storing</span>)، الحفظ (<span class="en-text">Keeping</span>)، وتوفير المواد.',
+              '<strong>الرقابة على المخزون (<span class="en-text text-gold">Inventory Control</span>):</strong> توفر بيانات الصنف (الكمية، نقطة إعادة الطلب <span class="en-text">Point of reorder</span>، معدل الاستخدام، مصادر التوريد) وتُسجل بالكمبيوتر.',
+              '<strong>تجهيز المخازن:</strong> تُحفظ المواد حسب طبيعتها (حرارة الغرفة، مبردة، مجمدة) وتُجهز بالرفوف، الرافعات الشوكية (<span class="en-text">Forklifts</span>)، الخزائن (<span class="en-text">Cabinets</span>)، وأنظمة إطفاء الحريق.'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'Unit 7',
+        number: 'UNIT 7',
+        titleAr: 'إدارة الأفراد واستراتيجيات التسويق',
+        titleEn: 'Personnel Management & Marketing',
+        icon: 'fa-bullhorn',
+        shortDesc: 'مهام إدارة الموارد البشرية الخمس، وعناصر المزيج التسويقي الأربعة (4 P\'s).',
+        lessons: [
+          {
+            heading: 'Lesson 1: Personnel Management (إدارة الأفراد)',
+            points: [
+              '<strong>المهام الخمس:</strong> 1) التوظيف (<span class="en-text">Resourcing</span>: تخطيط، استقطاب، اختيار)، 2) المكافآت والمزايا (<span class="en-text">Rewards & Benefits</span>)، 3) علاقات الموظفين (<span class="en-text">Employee Relations</span>)، 4) التدريب والتطوير (<span class="en-text">On-the-job & outside training</span>)، 5) بيئة العمل (<span class="en-text">Safety & Health</span>).',
+              '<strong>الأثر التنظيمي:</strong> ضعف إدارة الأفراد يضر بولاء الموظفين (<span class="en-text">Loyalty</span>)، الإنتاجية (<span class="en-text">Productivity</span>)، والروح المعنوية (<span class="en-text">Morale</span>).'
+            ]
+          },
+          {
+            heading: 'Lesson 2: Marketing Strategies (المزيج التسويقي 4 P\'s)',
+            points: [
+              '<strong>1. المنتج (<span class="en-text text-gold">Product</span>):</strong> العنصر الأول؛ يجب أن يتميز بالجودة العالية والسعر المناسب.',
+              '<strong>2. السعر (<span class="en-text text-gold">Price</span>):</strong> العنصر <strong>الأصعب</strong> (<span class="en-text">Most difficult</span>)؛ يتأثر بالتكلفة والمنافسة ومرونة الطلب.',
+              '<strong>3. الترويج (<span class="en-text text-gold">Promotion</span>):</strong> إقناع العملاء عبر الإعلانات، المنشورات، الاتصال الشخصي، الهدايا، والعينات المجانية.',
+              '<strong>4. التوزيع (<span class="en-text text-gold">Place of Distribution</span>):</strong> نقل السلعة للمستهلك النهائي الذي يمثل رضاؤه الهدف الأسمى للأعمال (<span class="en-text">Ultimate objective</span>).'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'Unit 8',
+        number: 'UNIT 8',
+        titleAr: 'علم الاقتصاد والعرض والطلب',
+        titleEn: 'Economics & Demand and Supply',
+        icon: 'fa-chart-line',
+        shortDesc: 'المشكلة الاقتصادية وعناصر الإنتاج، وقوانين العرض والطلب وسعر التوازن.',
+        lessons: [
+          {
+            heading: 'Lesson 1: Economics (علم الاقتصاد)',
+            points: [
+              '<strong>المشكلة الاقتصادية (<span class="en-text text-gold">Economic Problem</span>):</strong> العلاقة بين الموارد المحدودة للمجتمع (<span class="en-text">Limited resources</span>) والحاجات والرغبات البشرية غير المحدودة.',
+              '<strong>عناصر الإنتاج الأربعة (جانب العرض <span class="en-text">Supply Side</span>):</strong> الأرض (<span class="en-text">Land</span>)، رأس المال (<span class="en-text">Capital</span>)، العمل (<span class="en-text">Labor</span>)، والإدارة (<span class="en-text">Management</span>). بينما تمثل الحاجات البشرية جانب الطلب (<span class="en-text">Demand Side</span>).'
+            ]
+          },
+          {
+            heading: 'Lesson 2: Demand and Supply (الطلب والعرض)',
+            points: [
+              '<strong>الطلب (<span class="en-text text-gold">Demand</span>):</strong> رغبة المشترين في الشراء؛ العلاقة بين السعر والكمية المطلوبة <strong>علاقة عكسية/سلبية</strong> (<span class="en-text">Negative relationship</span>).',
+              '<strong>مرونة الطلب (<span class="en-text text-gold">Elasticity of Demand</span>):</strong> نسبة التغير في الكمية المطلوبة نتيجة نسبة التغير في السعر.',
+              '<strong>العرض (<span class="en-text text-gold">Supply</span>):</strong> رغبة البائعين في البيع؛ العلاقة بين السعر والكمية المعروضة <strong>علاقة طردية/إيجابية</strong> (<span class="en-text">Positive relationship</span>).',
+              '<strong>سعر التوازن (<span class="en-text text-gold">Equilibrium Price</span>):</strong> السعر الوحيد الذي تتساوى عنده الكمية المطلوبة تماماً مع الكمية المعروضة.'
+            ]
+          }
+        ]
+      }
+    ];
+
+    // بنك الأسئلة الكامل (50 صح وخطأ + 50 اختر من متعدد)
+    const questionsData = [
+      // ==================== 50 سؤال صح وخطأ (tf) ====================
+      { id: 1, type: 'tf', unit: 'Unit 1', q: 'Communication is only about exchanging information without considering emotions or intentions.', answer: false, rationale: 'التواصل يشمل فهم المشاعر والنوايا خلف المعلومات وليس مجرد تبادلها.' },
+      { id: 2, type: 'tf', unit: 'Unit 1', q: 'The sender is the person who performs decoding of the message.', answer: false, rationale: 'المستقبل (Receiver) هو الذي يقوم بعملية فك التشفير (Decoding)، بينما المرسل يقوم بالصياغة (Encoding).' },
+      { id: 3, type: 'tf', unit: 'Unit 1', q: 'Graphs, charts, maps, and logos are examples of visual communication.', answer: true, rationale: 'الرسوم البيانية والخرائط والشعارات تمثل قناة التواصل البصري (Visual channel).' },
+      { id: 4, type: 'tf', unit: 'Unit 1', q: 'Using industry jargon and providing too much information at once help improve communication.', answer: false, rationale: 'هذه العوامل تُعد من أسباب صعوبات وفشل التواصل (Causes of communication difficulties).' },
+      { id: 5, type: 'tf', unit: 'Unit 1', q: 'The main purpose of a C.V. is to tell your life story and get you a job immediately without an interview.', answer: false, rationale: 'السيرة الذاتية ليست قصة حياة، وهدفها المحدد هو الحصول على مقابلة عمل (To get an interview).' },
+      { id: 6, type: 'tf', unit: 'Unit 1', q: 'In a covering letter, you should write the date as numbers only (e.g., 12/31/99).', answer: false, rationale: 'يُمنع كتابة التاريخ بالأرقام فقط لأنه يبدو غير مهذب وقد يسبب خلطاً بين النظام البريطاني والأمريكي.' },
+      { id: 7, type: 'tf', unit: 'Unit 1', q: 'In English-speaking countries, employers usually prefer a word-processed covering letter over a hand-written one.', answer: true, rationale: 'الخطاب المكتوب بخط اليد قد يُعتبر غير احترافي في الدول الناطقة بالإنجليزية.' },
+      { id: 8, type: 'tf', unit: 'Unit 2', q: 'Memos are used for external communication between different international companies.', answer: false, rationale: 'المذكرة (Memo) هي وسيلة اتصال داخلية (Internal / Intra-office) داخل المنظمة الواحدة.' },
+      { id: 9, type: 'tf', unit: 'Unit 2', q: 'A status memo is sometimes called a progress report.', answer: true, rationale: 'مذكرة الحالة توضح مدى التقدم في مشروع أو مهمة للمشرف.' },
+      { id: 10, type: 'tf', unit: 'Unit 2', q: 'A trip report memo is used to provide instructions to employees on how to proceed.', answer: false, rationale: 'إعطاء التعليمات هو وظيفة المذكرة التوجيهية (Directive memo)، أما مذكرة الرحلة فتلخص نتائج رحلة عمل ومصاريفها.' },
+      { id: 11, type: 'tf', unit: 'Unit 2', q: 'In a Letter of Credit transaction, the bank acts as a disinterested third party.', answer: true, rationale: 'البنك طرف محايد لا ينحاز لأي طرف ولا يفرج عن الأموال إلا بعد استيفاء الشروط والمستندات.' },
+      { id: 12, type: 'tf', unit: 'Unit 2', q: 'Letters of credit protect sellers only and offer no protection to buyers.', answer: false, rationale: 'الاعتماد المستندي يحمي البائع (ضمان الدفع) ويحمي المشتري أيضاً (عدم الدفع إلا بعد إثبات الشحن).' },
+      { id: 13, type: 'tf', unit: 'Unit 2', q: 'The applicant in a Letter of Credit deal is the seller.', answer: false, rationale: 'مقدم الطلب (Applicant) هو المشتري، بينما البائع هو المستفيد (Beneficiary).' },
+      { id: 14, type: 'tf', unit: 'Unit 3', q: 'The industrial revolution began in the 18th century with the invention of the steam engine.', answer: true, rationale: 'اختراع المحرك البخاري في إنجلترا في القرن الـ 18 كان بداية الثورة الصناعية.' },
+      { id: 15, type: 'tf', unit: 'Unit 3', q: 'Keeping up-to-date with technology is not essential for the survival of an industry.', answer: false, rationale: 'مواكبة التكنولوجيا عنصر أساسي لبقاء ونمو الصناعة، ومن يتخلف عنها يفلس.' },
+      { id: 16, type: 'tf', unit: 'Unit 3', q: 'Management is both a science and an art.', answer: true, rationale: 'الإدارة علم له أسس ومبادئ، وفن في التعامل مع البشر.' },
+      { id: 17, type: 'tf', unit: 'Unit 3', q: 'Only managers of large companies need to work hard and possess a deep sense of responsibility.', answer: false, rationale: 'سواء أدار المدير شركة صغيرة من 4 موظفين أو شركة كبيرة من المئات، يجب أن يتحلى بالمسؤولية والعمل الجاد.' },
+      { id: 18, type: 'tf', unit: 'Unit 4', q: 'The Top Management Level includes the personnel manager and the financial manager.', answer: false, rationale: 'مدير الأفراد والمدير المالي يتبعان الإدارة الوسطى (Middle Management)، أما الإدارة العليا فتضم رئيس مجلس الإدارة والمدير العام.' },
+      { id: 19, type: 'tf', unit: 'Unit 4', q: 'First-line managers deal directly with supervisors and foremen to execute the work.', answer: true, rationale: 'الإدارة التنفيذية/الأولى تتعامل مباشرة مع المشرفين ورؤساء العمال لتنفيذ العمل.' },
+      { id: 20, type: 'tf', unit: 'Unit 4', q: 'Effective planning should be based on emotions and wishes rather than facts.', answer: false, rationale: 'التخطيط الفعال يجب أن يُبنى على الحقائق والمعلومات (Facts and information) وليس العواطف.' },
+      { id: 21, type: 'tf', unit: 'Unit 4', q: 'Planning is a one-time activity done only when starting a new business.', answer: false, rationale: 'التخطيط عملية مستمرة (Continuous / never-ending process) طالما استمرت الشركة.' },
+      { id: 22, type: 'tf', unit: 'Unit 4', q: 'A business should produce goods matching the competition\'s quality with similar or lower prices.', answer: true, rationale: 'لمواجهة المنافسة المستقبلية، يجب أن تضاهي الجودة المنافسين بسعر مماثل أو أقل.' },
+      { id: 23, type: 'tf', unit: 'Unit 5', q: 'Organization is the first function of management.', answer: false, rationale: 'التخطيط (Planning) هو الوظيفة الأولى، والتنظيم (Organization) هو الوظيفة الثانية.' },
+      { id: 24, type: 'tf', unit: 'Unit 5', q: 'A job specification identifies the duties, responsibilities, and authorities of each job.', answer: false, rationale: 'تحديد الواجبات والمسؤوليات هو الوصف الوظيفي (Job description)، أما مواصفات الوظيفة (Job specification) فتحدد المهارات والخبرات المطلوبة في الشخص.' },
+      { id: 25, type: 'tf', unit: 'Unit 5', q: 'Grouping jobs into administrative, technical, and clerical jobs is called job classification.', answer: true, rationale: 'تصنيف الوظائف (Job classification) يجمع الوظائف حسب طبيعة العمل.' },
+      { id: 26, type: 'tf', unit: 'Unit 5', q: 'When technology changes, job requirements remain the same.', answer: false, rationale: 'تغير التكنولوجيا يغير متطلبات الوظائف ويتطلب إعادة تنظيم مستمرة.' },
+      { id: 27, type: 'tf', unit: 'Unit 5', q: 'Leadership is the process of maximizing the potentialities of workers.', answer: true, rationale: 'القيادة تهدف لتعظيم قدرات العاملين لتحقيق أقصى فعالية في الأداء.' },
+      { id: 28, type: 'tf', unit: 'Unit 5', q: 'The same incentives motivate all workers equally regardless of their backgrounds.', answer: false, rationale: 'لاختلاف الخلفيات النفسية والاجتماعية والقيم، فإن ما يحفز عاملاً قد لا يحفز الآخر.' },
+      { id: 29, type: 'tf', unit: 'Unit 5', q: 'Organizational communication should be a one-way channel from managers to workers only.', answer: false, rationale: 'التواصل التنظيمي الفعال يجب أن يكون قناة ثنائية الاتجاه (Two-way channel).' },
+      { id: 30, type: 'tf', unit: 'Unit 6', q: 'Control is the fourth function of management.', answer: true, rationale: 'وظائف الإدارة بالترتيب: التخطيط، التنظيم، القيادة، ثم الرقابة.' },
+      { id: 31, type: 'tf', unit: 'Unit 6', q: 'If business results are below the required standards, management should take corrective actions.', answer: true, rationale: 'عند وجود انحراف سلبي عن المعايير، تتدخل الرقابة باتخاذ إجراءات تصحيحية.' },
+      { id: 32, type: 'tf', unit: 'Unit 6', q: 'In the organizational chart of control, the General Manager has overall control.', answer: true, rationale: 'المدير العام يتربع على قمة الهيكل التنظيمي ويمتلك الرقابة الشاملة.' },
+      { id: 33, type: 'tf', unit: 'Unit 6', q: 'Inventory control information is still recorded exclusively on paper cards nowadays.', answer: false, rationale: 'كانت تُسجل قديماً على بطاقات، أما الآن فتُسجل وتُعالج عبر أجهزة الكمبيوتر.' },
+      { id: 34, type: 'tf', unit: 'Unit 6', q: 'All warehouse items must be kept at room temperature.', answer: false, rationale: 'يُحفظ كل صنف حسب متطلباته (في حرارة الغرفة، أو مبرداً، أو مجمداً).' },
+      { id: 35, type: 'tf', unit: 'Unit 7', q: 'Resourcing in personnel management includes manpower planning, recruitment, and selection.', answer: true, rationale: 'التوظيف (Resourcing) يشمل تخطيط القوى العاملة والاستقطاب والاختيار.' },
+      { id: 36, type: 'tf', unit: 'Unit 7', q: 'On-the-job training is part of employee relations.', answer: false, rationale: 'التدريب أثناء العمل يتبع قسم التدريب والتطوير (Training and development).' },
+      { id: 37, type: 'tf', unit: 'Unit 7', q: 'An ineffective personnel department has a negative impact on staff productivity and morale.', answer: true, rationale: 'ضعف إدارة الأفراد يضر بولاء الموظفين وإنتاجيتهم وروحهم المعنوية.' },
+      { id: 38, type: 'tf', unit: 'Unit 7', q: 'The marketing mix consists of five main elements called the 5 P\'s.', answer: false, rationale: 'المزيج التسويقي يتكون من 4 عناصر أساسية تُسمى 4 P\'s (Product, Price, Promotion, Place).' },
+      { id: 39, type: 'tf', unit: 'Unit 7', q: 'Product is considered the most difficult element in the marketing strategy.', answer: false, rationale: 'التسعير (Pricing) هو العنصر الأصعب في الاستراتيجية التسويقية.' },
+      { id: 40, type: 'tf', unit: 'Unit 7', q: 'Customer satisfaction is the ultimate objective in business.', answer: true, rationale: 'رضا المستهلك النهائي هو الهدف الأسمى للأعمال التجارية.' },
+      { id: 41, type: 'tf', unit: 'Unit 8', q: 'The "Economic Problem" arises from the relationship between limited resources and human needs and wants.', answer: true, rationale: 'ندرة الموارد مقابل تعدد الحاجات البشرية هي جوهر المشكلة الاقتصادية.' },
+      { id: 42, type: 'tf', unit: 'Unit 8', q: 'Land, capital, labor, and management represent the demand side of goods and services.', answer: false, rationale: 'عوامل الإنتاج الأربعة تمثل جانب العرض (Supply side)، بينما تمثل الحاجات البشرية جانب الطلب.' },
+      { id: 43, type: 'tf', unit: 'Unit 8', q: 'When price increases, demand tends to increase.', answer: false, rationale: 'وفقاً لقانون الطلب، عندما يرتفع السعر يميل الطلب إلى الانخفاض (علاقة عكسية).' },
+      { id: 44, type: 'tf', unit: 'Unit 8', q: 'There is a positive relationship between supply and price.', answer: true, rationale: 'كلما ارتفع السعر زادت رغبة البائعين في عرض كميات أكبر (علاقة طردية/إيجابية).' },
+      { id: 45, type: 'tf', unit: 'Unit 8', q: 'Equilibrium price is the price at which quantity demanded exceeds quantity supplied.', answer: false, rationale: 'سعر التوازن هو السعر الوحيد الذي تتساوى عنده الكمية المطلوبة تماماً مع الكمية المعروضة.' },
+      { id: 46, type: 'tf', unit: 'Grammar', q: 'After "in order to", we must use a subject followed by a verb.', answer: false, rationale: 'بعد to و in order to يأتي الفعل في المصدر مباشرة بدون فاعل؛ الفاعل يأتي بعد so that.' },
+      { id: 47, type: 'tf', unit: 'Grammar', q: 'Frequency adverbs are placed after the verb "to be".', answer: true, rationale: 'ظروف التكرار تأتي قبل الفعل الأساسي ولكن بعد am/is/are (مثل: He is often late).' },
+      { id: 48, type: 'tf', unit: 'Grammar', q: '"Must not" and "don\'t have to" have the exact same meaning in English.', answer: false, rationale: 'must not تفيد المنع والتحريم، بينما don\'t have to تفيد عدم الضرورة (الاختيار).' },
+      { id: 49, type: 'tf', unit: 'Grammar', q: 'With separable phrasal verbs, a pronoun object must come between the verb and the particle.', answer: true, rationale: 'الضمير المفعول يجب أن يفصل الفعل المركب (مثل think it over وليس think over it).' },
+      { id: 50, type: 'tf', unit: 'Grammar', q: 'In Conditional Type 3, we use "If + past perfect" in the condition clause.', answer: true, rationale: 'الحالة الشرطية الثالثة تتكون من ماضٍ تام في فعل الشرط و would have + P.P. في جواب الشرط.' },
+
+      // ==================== 50 سؤال اختر من متعدد (mcq) ====================
+      { id: 51, type: 'mcq', unit: 'Unit 1', q: '................ is the interpretation of the message performed by the receiver.', options: ['Encoding', 'Decoding', 'Feedback', 'Channel'], answer: 1, rationale: 'المستقبل (Receiver) يقوم بفك تشفير وتفسير الرسالة (Decoding).' },
+      { id: 52, type: 'mcq', unit: 'Unit 1', q: 'Which of the following is considered a visual communication channel?', options: ['Telephone', 'E-mails', 'Graphs and charts', 'Radio'], answer: 2, rationale: 'الرسوم البيانية والخرائط والشعارات هي قنوات تواصل بصرية.' },
+      { id: 53, type: 'mcq', unit: 'Unit 1', q: 'All of the following are causes of communication difficulties EXCEPT:', options: ['Not listening', 'Simplifying your message', 'Industry jargon', 'Preconceived ideas'], answer: 1, rationale: 'تبسيط الرسالة هو نصيحة لتحسين التواصل وليس سبباً لصعوبته.' },
+      { id: 54, type: 'mcq', unit: 'Unit 1', q: 'A covering letter sent with a C.V. is also called a ................', options: ['directive memo', 'letter of application', 'letter of credit', 'status report'], answer: 1, rationale: 'خطاب التغطية المرفق بالسيرة الذاتية يُسمى أيضاً خطاب التقدم لوظيفة (Letter of application).' },
+      { id: 55, type: 'mcq', unit: 'Unit 1', q: 'If you start a business letter with "Dear Sir", you should end it with ................', options: ['Yours sincerely', 'Yours faithfully', 'Best wishes', 'Enc: 2'], answer: 1, rationale: 'عند عدم معرفة اسم الشخص (Dear Sir/Madam) تُختم الرسالة رسمياً بـ Yours faithfully.' },
+      { id: 56, type: 'mcq', unit: 'Unit 1', q: 'To indicate that two documents are enclosed with your letter, you write ................', options: ['Ref: 2', 'Enc: 2', 'Doc: 2', 'P.S: 2'], answer: 1, rationale: 'اختصار المرفقات (Enclosures) في نهاية الخطاب هو Enc: متبوعاً بالعدد.' },
+      { id: 57, type: 'mcq', unit: 'Unit 2', q: 'A memo that explains the progress of a construction project to a supervisor is a ................ memo.', options: ['directive', 'response', 'status', 'trip report'], answer: 2, rationale: 'مذكرة الحالة (Status memo) توضح مدى التقدم في المشروع.' },
+      { id: 58, type: 'mcq', unit: 'Unit 2', q: 'A memo written to answer a supervisor\'s inquiry about a new regulation is a ................ memo.', options: ['field report', 'response', 'directive', 'status'], answer: 1, rationale: 'مذكرة الرد (Response memo) تُكتب للإجابة عن استفسار أو طلب بحث.' },
+      { id: 59, type: 'mcq', unit: 'Unit 2', q: 'In a Letter of Credit transaction, the seller is called the ................', options: ['applicant', 'beneficiary', 'shipper', 'forwarder'], answer: 1, rationale: 'المستفيد (Beneficiary) هو البائع، بينما مقدم الطلب (Applicant) هو المشتري.' },
+      { id: 60, type: 'mcq', unit: 'Unit 2', q: 'The bank that reviews the applicant\'s credentials and holds the money in an L/C is the ................ bank.', options: ['issuing', 'negotiating', 'advising', 'central'], answer: 0, rationale: 'البنك المُصدر (Issuing bank) هو بنك المشتري الذي يفتح الاعتماد ويحتفظ بالمبلغ.' },
+      { id: 61, type: 'mcq', unit: 'Unit 3', q: 'Up to the 18th century, the vast majority of the world population was employed in ................', options: ['industry', 'agriculture', 'banking', 'marketing'], answer: 1, rationale: 'قبل الثورة الصناعية في القرن الـ 18 كانت الغالبية العظمى تعمل في الزراعة.' },
+      { id: 62, type: 'mcq', unit: 'Unit 3', q: 'Companies that do not keep up-to-date with technology may diminish and go ................', options: ['flourish', 'bankrupt', 'wealthy', 'developed'], answer: 1, rationale: 'عدم مواكبة التكنولوجيا يؤدي إلى تراجع الشركات وإفلاسها (Go bankrupt).' },
+      { id: 63, type: 'mcq', unit: 'Unit 3', q: 'The opposite of the word "majority" is ................', options: ['diminish', 'minority', 'wealth', 'vast'], answer: 1, rationale: 'عكس كلمة أغلبية (majority) هو أقلية (minority).' },
+      { id: 64, type: 'mcq', unit: 'Unit 3', q: '................ refers to the process of setting goals and looking to the future of the business.', options: ['Controlling', 'Leading', 'Planning', 'Organizing'], answer: 2, rationale: 'التخطيط (Planning) هو تحديد الأهداف والتطلع لمستقبل العمل.' },
+      { id: 65, type: 'mcq', unit: 'Unit 3', q: 'Monitoring to ensure that output matches set standards is called ................', options: ['controlling', 'motivating', 'planning', 'directing'], answer: 0, rationale: 'الرقابة (Controlling) هي متابعة الأداء للتأكد من مطابقته للمعايير المحددة.' },
+      { id: 66, type: 'mcq', unit: 'Unit 4', q: 'The vice presidents and the general manager belong to the ................ management level.', options: ['First Line', 'Middle', 'Top', 'Supervisory'], answer: 2, rationale: 'نواب الرئيس والمدير العام ينتمون للإدارة العليا (Top Management).' },
+      { id: 67, type: 'mcq', unit: 'Unit 4', q: 'The production manager, quality manager, and warehouse manager belong to the ................ level.', options: ['Top Management', 'First Line Management', 'Middle Management', 'Board of Directors'], answer: 1, rationale: 'مديرو الإنتاج والجودة والمخازن والصيانة يتبعون الإدارة المباشرة/الأولى.' },
+      { id: 68, type: 'mcq', unit: 'Unit 4', q: 'The noun form of the verb "maintain" is ................', options: ['maintaining', 'maintenance', 'maintainable', 'maintained'], answer: 1, rationale: 'الاسم من الفعل maintain (يصون) هو maintenance (صيانة).' },
+      { id: 69, type: 'mcq', unit: 'Unit 4', q: 'A ................ plan that answers the major questions can lead the business in the right direction.', options: ['comprehensive', 'narrow', 'emotional', 'temporary'], answer: 0, rationale: 'الخطة الشاملة (Comprehensive plan) التي تجيب عن الأسئلة الخمسة تقود العمل للاتجاه الصحيح.' },
+      { id: 70, type: 'mcq', unit: 'Unit 4', q: 'The opposite of the word "input" is ................', options: ['cost', 'output', 'price', 'trend'], answer: 1, rationale: 'عكس مدخلات (input) هو مخرجات (output).' },
+      { id: 71, type: 'mcq', unit: 'Unit 5', q: '................ identifies the knowledge, skills, and experience needed for a job.', options: ['Job description', 'Job specification', 'Job classification', 'Job rotation'], answer: 1, rationale: 'مواصفات شاغل الوظيفة (Job specification) تحدد المهارات والقدرات المطلوبة في الموظف.' },
+      { id: 72, type: 'mcq', unit: 'Unit 5', q: '................ identifies the duties, responsibilities, and authorities of each job.', options: ['Job description', 'Job specification', 'Job classification', 'Job analysis'], answer: 0, rationale: 'الوصف الوظيفي (Job description) يحدد واجبات ومسؤوليات وسلطات الوظيفة.' },
+      { id: 73, type: 'mcq', unit: 'Unit 5', q: 'The opposite of the word "capable" using a prefix is ................', options: ['uncapable', 'discapable', 'incapable', 'imcapable'], answer: 2, rationale: 'البادئة الصحيحة لعكس capable هي in- لتصبح incapable.' },
+      { id: 74, type: 'mcq', unit: 'Unit 5', q: '................ is the process of putting drawn-up plans of operation into effect.', options: ['Motivating', 'Directing', 'Communicating', 'Controlling'], answer: 1, rationale: 'التوجيه (Directing) هو وضع الخطط المرسومة موضع التنفيذ.' },
+      { id: 75, type: 'mcq', unit: 'Unit 5', q: 'Poor organizational communication creates ................ within an organization.', options: ['one strong team', 'several bodies', 'high morale', 'maximum profit'], answer: 1, rationale: 'ضعف التواصل يخلق كيانات/أجساماً متفرقة داخل المنظمة بدلاً من العمل كفريق واحد.' },
+      { id: 76, type: 'mcq', unit: 'Unit 6', q: 'In the organizational chart on page 81, who supervises the Sales Representatives?', options: ['Accountant', 'General Manager directly', 'Sales & Marketing Manager', 'Purchasing Manager'], answer: 2, rationale: 'وفقاً للرسم التنظيمي، مدير المبيعات والتسويق يشرف مباشرة على مندوبي المبيعات.' },
+      { id: 77, type: 'mcq', unit: 'Unit 6', q: 'Changing the ways of doing work to suit new needs (like adding home delivery) is called ................', options: ['supervision', 'comparison', 'corrective action', 'forecasting'], answer: 2, rationale: 'تعديل طرق العمل لتلبية احتياجات جديدة أو حل مشكلات الأداء هو الإجراء التصحيحي (Corrective action).' },
+      { id: 78, type: 'mcq', unit: 'Unit 6', q: 'The word "unless" in conditional sentences means ................', options: ['if', 'if not', 'suppose', 'because'], answer: 1, rationale: 'Unless تعني "إذا لم" (If not).' },
+      { id: 79, type: 'mcq', unit: 'Unit 6', q: 'Which of the following is NOT one of the activities of Material Management?', options: ['Purchasing', 'Storing', 'Recruiting', 'Handling'], answer: 2, rationale: 'التوظيف (Recruiting) يتبع إدارة الأفراد وليس إدارة المواد.' },
+      { id: 80, type: 'mcq', unit: 'Unit 6', q: 'A cupboard with shelves and doors in a warehouse is called a ................', options: ['forklift', 'cabinet', 'span', 'printout'], answer: 1, rationale: 'تعريف الخزانة (cabinet) في الكتاب هو دولاب ذو رفوف وأبواب.' },
+      { id: 81, type: 'mcq', unit: 'Unit 7', q: 'Salary, wages, fringe benefits, and incentives belong to ................ in personnel management.', options: ['resourcing', 'rewards and benefits', 'working environment', 'employee relations'], answer: 1, rationale: 'الرواتب والأجور والمزايا الإضافية والحوافز تندرج تحت بند المكافآت والمزايا.' },
+      { id: 82, type: 'mcq', unit: 'Unit 7', q: 'Safety, health, and the well-being of employees are part of the ................', options: ['resourcing', 'training', 'working environment', 'recruitment'], answer: 2, rationale: 'السلامة والصحة ورفاهية الموظفين تشكل بيئة العمل (Working environment).' },
+      { id: 83, type: 'mcq', unit: 'Unit 7', q: 'Which of the 4 P\'s is described as the most difficult element in the marketing strategy?', options: ['Product', 'Price', 'Promotion', 'Place'], answer: 1, rationale: 'التسعير (Pricing) هو العنصر الأصعب لتأثره بالتكلفة والمنافسة ومرونة الطلب.' },
+      { id: 84, type: 'mcq', unit: 'Unit 7', q: 'Advertisements, personal contacts, gifts, and free samples are methods of ................', options: ['promotion', 'pricing', 'distribution', 'manufacturing'], answer: 0, rationale: 'هذه الأدوات تُستخدم في الترويج (Promotion) لجذب انتباه العملاء وإقناعهم بالشراء.' },
+      { id: 85, type: 'mcq', unit: 'Unit 8', q: 'The four factors of production are land, capital, labor, and ................', options: ['money', 'management', 'machines', 'consumers'], answer: 1, rationale: 'عناصر الإنتاج الأربعة هي: الأرض، رأس المال، العمل، والإدارة.' },
+      { id: 86, type: 'mcq', unit: 'Unit 8', q: 'Human needs and wants represent the ................ side of goods and services.', options: ['supply', 'demand', 'equilibrium', 'production'], answer: 1, rationale: 'الحاجات والرغبات البشرية تمثل جانب الطلب (Demand side).' },
+      { id: 87, type: 'mcq', unit: 'Unit 8', q: 'The percentage change in quantity demanded due to the percentage change in price is called ................', options: ['equilibrium price', 'elasticity of demand', 'supply schedule', 'economic problem'], answer: 1, rationale: 'هذا هو التعريف الدقيق لمرونة الطلب (Elasticity of demand).' },
+      { id: 88, type: 'mcq', unit: 'Unit 8', q: 'The opposite of the word "former" is ................', options: ['first', 'latter', 'consumer', 'seller'], answer: 1, rationale: 'عكس السابق/الأول (former) هو اللاحق/الثاني (latter).' },
+      { id: 89, type: 'mcq', unit: 'Grammar', q: 'Farmers preferred to work in industries ................ they could earn higher wages.', options: ['to', 'in order to', 'so that', 'which'], answer: 2, rationale: 'لوجود فاعل (they) وفعل ناقص (could) نستخدم so that للتعبير عن الغرض.' },
+      { id: 90, type: 'mcq', unit: 'Grammar', q: 'Advances in technology affect that type of industry ................ uses it.', options: ['who', 'which', 'where', 'whose'], answer: 1, rationale: 'الصناعة غير عاقل فنستخدم ضمير الوصل which.' },
+      { id: 91, type: 'mcq', unit: 'Grammar', q: 'Would you like ................ omelet?', options: ['a', 'an', 'the', '0 (no article)'], answer: 1, rationale: 'كلمة omelet اسم مفرد نكرة يبدأ بصوت متحرك فنستخدم an.' },
+      { id: 92, type: 'mcq', unit: 'Grammar', q: '................ Management is the process of achieving goals through people.', options: ['A', 'An', 'The', '0 (no article)'], answer: 3, rationale: 'الأسماء غير المعدودة والمعاني العامة لا تأخذ أداة تعريف أو تنكير.' },
+      { id: 93, type: 'mcq', unit: 'Grammar', q: 'My father ................ late at his office.', options: ['works often', 'often works', 'is works often', 'often work'], answer: 1, rationale: 'ظرف التكرار often يسبق الفعل الأساسي works في المضارع البسيط.' },
+      { id: 94, type: 'mcq', unit: 'Grammar', q: 'He ................ late for meetings.', options: ['often is', 'is often', 'often are', 'are often'], answer: 1, rationale: 'ظرف التكرار often يأتي بعد Verb to be (is).' },
+      { id: 95, type: 'mcq', unit: 'Grammar', q: 'In our school, students ................ use dictionaries during exams. It is forbidden.', options: ['don\'t have to', 'must not', 'doesn\'t have to', 'could'], answer: 1, rationale: 'المنع والتحريم (Forbidden) يُعبر عنه بـ must not.' },
+      { id: 96, type: 'mcq', unit: 'Grammar', q: 'Exercise 2 is optional. You ................ do it if you don\'t want to.', options: ['must not', 'don\'t have to', 'must', 'had to'], answer: 1, rationale: 'الشيء الاختياري الذي لا ضرورة لفعله يُعبر عنه بـ don\'t have to.' },
+      { id: 97, type: 'mcq', unit: 'Grammar', q: 'These newspapers are old. Why don\'t you ................?', options: ['throw away them', 'throw them away', 'them throw away', 'throw away it'], answer: 1, rationale: 'المفعول ضمير جمع (them) فيجب وضعه بين الفعل المركب وحرف الجر (throw them away).' },
+      { id: 98, type: 'mcq', unit: 'Grammar', q: 'If a fast-food restaurant had introduced home delivery, the customers ................ satisfied.', options: ['will be', 'would be', 'would have been', 'had been'], answer: 2, rationale: 'الحالة الشرطية الثالثة (If + had + P.P.) يتبعها في جواب الشرط would have + P.P.' },
+      { id: 99, type: 'mcq', unit: 'Grammar', q: 'The man ................ shop was burnt is my brother.', options: ['who', 'which', 'whose', 'that'], answer: 2, rationale: 'نستخدم whose للملكية (المتجر يخص الرجل).' },
+      { id: 100, type: 'mcq', unit: 'Grammar', q: 'When I was seven years old, I ................ read well.', options: ['can', 'could', 'may', 'must'], answer: 1, rationale: 'للتعبير عن القدرة العامة في الماضي (When I was seven) نستخدم could.' }
+    ];
+
+    // حالة التطبيق
+    let currentQType = 'tf'; // 'tf' أو 'mcq'
+    let userAnswers = {}; // { questionId: selectedValue }
+    let activeUnitModalId = null;
+
+    // التنقل بين الأقسام الرئيسية الثلاثة
+    function switchMainTab(tabName) {
+      ['summaries', 'qbank', 'highlights'].forEach(t => {
+        document.getElementById(`section-${t}`).classList.add('hidden');
+        document.getElementById(`tab-btn-${t}`).classList.remove('tab-active');
+      });
+      document.getElementById(`section-${tabName}`).classList.remove('hidden');
+      document.getElementById(`tab-btn-${tabName}`).classList.add('tab-active');
+    }
+
+    // التنقل داخل قسم أهم الأجزاء
+    function switchHighlightSub(subName) {
+      ['diagrams', 'grammar', 'patterns'].forEach(s => {
+        document.getElementById(`hl-sub-${s}`).classList.add('hidden');
+        const btn = document.getElementById(`hl-btn-${s}`);
+        btn.classList.remove('gold-btn');
+        btn.classList.add('bg-royal-card', 'text-gray-300', 'border', 'border-gold/30');
+      });
+      document.getElementById(`hl-sub-${subName}`).classList.remove('hidden');
+      const activeBtn = document.getElementById(`hl-btn-${subName}`);
+      activeBtn.classList.add('gold-btn');
+      activeBtn.classList.remove('bg-royal-card', 'text-gray-300', 'border', 'border-gold/30');
+    }
+
+    // عرض بطاقات الوحدات في قسم الملخصات
+    function renderUnits(list = unitsData) {
+      const grid = document.getElementById('units-grid');
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-10 text-gray-400">لا توجد نتائج مطابقة لبحثك.</div>`;
+        return;
+      }
+      grid.innerHTML = list.map(u => `
+        <div onclick="openUnitModal('${u.id}')" class="gold-border-glow rounded-3xl bg-royal-card p-6 cursor-pointer flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="en-text text-xs font-extrabold px-3 py-1 rounded-full bg-gold/15 border border-gold/40 text-gold-bright">
+                ${u.number}
+              </span>
+              <div class="w-10 h-10 rounded-xl bg-royal-elevated border border-gold/30 flex items-center justify-center text-gold group-hover:bg-gold group-hover:text-royal-black transition-colors">
+                <i class="fa-solid ${u.icon}"></i>
+              </div>
+            </div>
+            <h3 class="text-xl font-extrabold text-white group-hover:text-gold-bright transition-colors">${u.titleAr}</h3>
+            <div class="en-text text-xs text-gold/80 font-medium mb-2.5">${u.titleEn}</div>
+            <p class="text-xs sm:text-sm text-gray-400 leading-relaxed font-tajawal">${u.shortDesc}</p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-gold/15 flex items-center justify-between text-xs font-bold text-gold">
+            <span>اضغط لعرض التفاصيل والشرح</span>
+            <i class="fa-solid fa-arrow-left group-hover:translate-x-[-4px] transition-transform"></i>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // فلترة الوحدات بالبحث
+    function filterUnits() {
+      const q = document.getElementById('unit-search').value.toLowerCase().trim();
+      const filtered = unitsData.filter(u => 
+        u.titleAr.includes(q) || 
+        u.titleEn.toLowerCase().includes(q) || 
+        u.shortDesc.includes(q) ||
+        u.lessons.some(l => l.points.some(p => p.toLowerCase().includes(q)))
+      );
+      renderUnits(filtered);
+    }
+
+    // فتح نافذة تفاصيل الوحدة
+    function openUnitModal(unitId) {
+      const unit = unitsData.find(u => u.id === unitId);
+      if (!unit) return;
+      activeUnitModalId = unitId;
+      document.getElementById('modal-unit-badge').textContent = `${unit.number} • ${unit.titleEn}`;
+      document.getElementById('modal-unit-title').textContent = unit.titleAr;
+      
+      document.getElementById('modal-unit-body').innerHTML = unit.lessons.map(lesson => `
+        <div class="bg-royal-black/80 border border-gold/25 rounded-2xl p-4 sm:p-5">
+          <h4 class="en-text text-base font-bold text-gold-bright mb-3 pb-2 border-b border-gold/20">${lesson.heading}</h4>
+          <ul class="space-y-2.5 text-gray-200 text-xs sm:text-sm leading-relaxed">
+            ${lesson.points.map(pt => `<li class="flex items-start gap-2.5"><i class="fa-solid fa-diamond text-gold text-[10px] mt-1.5 shrink-0"></i><span>${pt}</span></li>`).join('')}
+          </ul>
+        </div>
+      `).join('');
+
+      const modal = document.getElementById('unit-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeUnitModal() {
+      const modal = document.getElementById('unit-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function goToUnitQuestions() {
+      closeUnitModal();
+      switchMainTab('qbank');
+      document.getElementById('q-unit-filter').value = activeUnitModalId || 'all';
+      renderQuestions();
+    }
+
+    // التبديل بين صح وخطأ واختر في بنك الأسئلة
+    function setQuestionType(type) {
+      currentQType = type;
+      const tfBtn = document.getElementById('qtype-tf');
+      const mcqBtn = document.getElementById('qtype-mcq');
+      if (type === 'tf') {
+        tfBtn.className = 'flex-1 sm:flex-none px-5 py-2.5 rounded-xl font-bold text-sm gold-btn cursor-pointer';
+        mcqBtn.className = 'flex-1 sm:flex-none px-5 py-2.5 rounded-xl font-bold text-sm bg-royal-elevated text-gray-300 border border-gold/30 hover:border-gold cursor-pointer';
+      } else {
+        mcqBtn.className = 'flex-1 sm:flex-none px-5 py-2.5 rounded-xl font-bold text-sm gold-btn cursor-pointer';
+        tfBtn.className = 'flex-1 sm:flex-none px-5 py-2.5 rounded-xl font-bold text-sm bg-royal-elevated text-gray-300 border border-gold/30 hover:border-gold cursor-pointer';
+      }
+      renderQuestions();
+    }
+
+    // عرض الأسئلة
+    function renderQuestions() {
+      const unitFilter = document.getElementById('q-unit-filter').value;
+      const filtered = questionsData.filter(item => 
+        item.type === currentQType && (unitFilter === 'all' || item.unit === unitFilter)
+      );
+
+      const container = document.getElementById('questions-container');
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="text-center py-10 bg-royal-card rounded-2xl border border-gold/20 text-gray-400">لا توجد أسئلة من هذا النوع للوحدة المختارة، جرب اختيار "كل الوحدات" أو النوع الآخر.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map((item, idx) => {
+        const userAns = userAnswers[item.id];
+        const isAnswered = userAns !== undefined;
+        const isCorrect = isAnswered && userAns === item.answer;
+
+        let optionsHtml = '';
+        if (item.type === 'tf') {
+          const tfOpts = [
+            { val: true, label: 'True (صح)', icon: 'fa-check' },
+            { val: false, label: 'False (خطأ)', icon: 'fa-xmark' }
+          ];
+          optionsHtml = `<div class="grid grid-cols-2 gap-3 mt-4">
+            ${tfOpts.map(opt => {
+              let btnStyle = 'bg-royal-black border-gold/25 text-gray-200 hover:border-gold';
+              if (isAnswered) {
+                if (opt.val === item.answer) {
+                  btnStyle = 'bg-emerald-950/70 border-emerald-400 text-emerald-300 font-bold';
+                } else if (opt.val === userAns && userAns !== item.answer) {
+                  btnStyle = 'bg-rose-950/70 border-rose-500 text-rose-300';
+                } else {
+                  btnStyle = 'bg-royal-black/50 border-gray-800 text-gray-500';
+                }
+              }
+              return `
+                <button onclick="answerQuestion(${item.id}, ${opt.val})" 
+                  class="py-3 px-4 rounded-xl border text-sm font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer ${btnStyle}">
+                  <i class="fa-solid ${opt.icon}"></i>
+                  <span class="en-text">${opt.label}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>`;
+        } else {
+          const letters = ['A', 'B', 'C', 'D'];
+          optionsHtml = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+            ${item.options.map((optText, optIdx) => {
+              let btnStyle = 'bg-royal-black border-gold/25 text-gray-200 hover:border-gold';
+              if (isAnswered) {
+                if (optIdx === item.answer) {
+                  btnStyle = 'bg-emerald-950/70 border-emerald-400 text-emerald-300 font-bold';
+                } else if (optIdx === userAns && userAns !== item.answer) {
+                  btnStyle = 'bg-rose-950/70 border-rose-500 text-rose-300';
+                } else {
+                  btnStyle = 'bg-royal-black/50 border-gray-800 text-gray-500';
+                }
+              }
+              return `
+                <button onclick="answerQuestion(${item.id}, ${optIdx})" 
+                  class="py-3 px-4 rounded-xl border text-left en-text text-xs sm:text-sm flex items-center gap-3 transition-all cursor-pointer ${btnStyle}">
+                  <span class="w-7 h-7 rounded-lg bg-gold/15 border border-gold/40 text-gold font-bold flex items-center justify-center shrink-0">${letters[optIdx]}</span>
+                  <span>${optText}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>`;
+        }
+
+        return `
+          <div class="rounded-2xl bg-royal-card border ${isAnswered ? (isCorrect ? 'border-emerald-500/50' : 'border-rose-500/50') : 'border-gold/25'} p-5 transition-all">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-md bg-gold/15 text-gold en-text">Q${idx + 1} • ${item.unit}</span>
+              ${isAnswered ? (isCorrect 
+                ? '<span class="text-xs font-bold text-emerald-400"><i class="fa-solid fa-circle-check ml-1"></i> إجابة صحيحة</span>' 
+                : '<span class="text-xs font-bold text-rose-400"><i class="fa-solid fa-circle-xmark ml-1"></i> إجابة خاطئة</span>') : ''}
+            </div>
+            <p class="en-text text-sm sm:text-base font-semibold text-white leading-relaxed">${item.q}</p>
+            ${optionsHtml}
+            ${isAnswered ? `
+              <div class="mt-4 p-3.5 rounded-xl bg-royal-elevated border-r-4 ${isCorrect ? 'border-emerald-400' : 'border-gold'} text-xs sm:text-sm text-gray-200 animate-fade-in">
+                <strong class="text-gold-bright"><i class="fa-solid fa-lightbulb ml-1"></i> التعليل:</strong> ${item.rationale}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // تسجيل إجابة الطالب وتحديث النتيجة
+    function answerQuestion(qId, value) {
+      userAnswers[qId] = value;
+      updateScoreBoard();
+      renderQuestions();
+    }
+
+    function updateScoreBoard() {
+      let correct = 0;
+      let wrong = 0;
+      Object.keys(userAnswers).forEach(id => {
+        const q = questionsData.find(item => item.id === Number(id));
+        if (q) {
+          if (userAnswers[id] === q.answer) correct++;
+          else wrong++;
+        }
+      });
+      document.getElementById('score-correct').textContent = correct;
+      document.getElementById('score-wrong').textContent = wrong;
+      document.getElementById('score-total').textContent = `${correct + wrong} / 100`;
+    }
+
+    function resetQuiz() {
+      userAnswers = {};
+      updateScoreBoard();
+      renderQuestions();
+    }
+
+    function revealAllCurrent() {
+      const unitFilter = document.getElementById('q-unit-filter').value;
+      questionsData.forEach(item => {
+        if (item.type === currentQType && (unitFilter === 'all' || item.unit === unitFilter)) {
+          if (userAnswers[item.id] === undefined) {
+            userAnswers[item.id] = item.answer;
+          }
+        }
+      });
+      updateScoreBoard();
+      renderQuestions();
+    }
+
+    // إغلاق المودال عند الضغط خارجه
+    document.getElementById('unit-modal').addEventListener('click', function(e) {
+      if (e.target === this) closeUnitModal();
+    });
+
+    // التشغيل الابتدائي
+    window.addEventListener('DOMContentLoaded', () => {
+      renderUnits();
+      renderQuestions();
+    });
+  </script>
+</body>
+</html>
